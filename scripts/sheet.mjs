@@ -4,11 +4,15 @@
 // - --with：一起渲染的邻居图标（完整名字），放在最后几行，用来比大小、轻重
 // - 每页最多 24 行，多了拆成 file-2.png、file-3.png……；默认输出到 .sheets/<第一个前缀>.png
 // 总览：pnpm sheet --grid [--fill] [名字前缀...]，不带前缀时是整个库；每格只有 24px、16px 的实际像素，用来快速找出要细看的图标
+// 草稿：--dir <目录> 从别的目录读图标（候选稿放在 src/.drafts/，相对导入 '../geometry' 照常解析，又不会进网站和测试），
+//   名字前缀在这个目录里匹配；--with 仍从库里取，可以把现在的版本当邻居放在一起比
 // PNG 用 ImageMagick（magick，librsvg 渲染）生成
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { compareNames, iconsFrom } from '../src/icon-list.js'
 import { solidify } from '../src/fill.js'
 import { resolveOptions } from '../src/options.js'
 import { hasFill, pathAttrs, pathsOf, setSolidify, svgAttrs } from '../src/render.js'
@@ -29,6 +33,7 @@ const withNames = (flag('with') ?? '').split(',').filter(Boolean)
 const weightId = flag('weight') ?? 'regular'
 const radiusArg = flag('radius') ?? '2'
 const outArg = flag('out')
+const dir = flag('dir')
 const prefixes = args
 if (!grid && !prefixes.length && !withNames.length) {
   console.error('usage: pnpm sheet <name prefix...> [--with a,b] [--weight regular] [--radius 2] [--dark] [--out file.png]\n       pnpm sheet --grid [--fill] [name prefix...]')
@@ -37,14 +42,31 @@ if (!grid && !prefixes.length && !withNames.length) {
 const out = outArg ?? join('.sheets', `${grid ? `grid${gridFill ? '-fill' : ''}${prefixes[0] ? `-${prefixes[0]}` : ''}` : (prefixes[0] ?? withNames[0]).replace(/\W+$/, '') || 'sheet'}.png`)
 const { corner, weight } = resolveOptions({ radius: radiusArg === 'sharp' ? 'sharp' : Number(radiusArg), weight: weightId })
 
-const main = prefixes.length || grid ? iconNames(prefixes) : []
+// 草稿目录里的图标名（文件名去掉 .js），按前缀筛
+function draftNames() {
+  const names = readdirSync(dir).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3))
+    .filter(n => !prefixes.length || prefixes.some(p => n.startsWith(p))).sort(compareNames)
+  if (!names.length)
+    throw new Error(`no draft in ${dir}${prefixes.length ? ` starts with ${prefixes.join(' or ')}` : ''}`)
+  return names
+}
+const main = dir ? draftNames() : prefixes.length || grid ? iconNames(prefixes) : []
 const all = iconNames()
 for (const n of withNames) {
   if (!all.includes(n))
     throw new Error(`--with: no icon named ${JSON.stringify(n)}`)
 }
-const neighbors = withNames.filter(n => !main.includes(n))
-const { byName } = await loadIcons([...main, ...neighbors])
+const neighbors = withNames.filter(n => dir || !main.includes(n))
+const { byName } = await loadIcons(neighbors)
+if (dir) {
+  const mods = await Promise.all(main.map(n => import(pathToFileURL(resolve(dir, `${n}.js`)).href)))
+  for (const icon of iconsFrom(main.map((n, i) => [n, mods[i]])).icons)
+    byName.set(icon.name, icon)
+}
+else {
+  for (const [n, icon] of (await loadIcons(main)).byName)
+    byName.set(n, icon)
+}
 const rows = [...main.map(n => ({ name: n, neighbor: false })), ...neighbors.map(n => ({ name: n, neighbor: true }))]
 const showFill = rows.some(r => hasFill(byName.get(r.name)))
 

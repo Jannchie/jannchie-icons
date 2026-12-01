@@ -10,6 +10,9 @@ const rel = p => relative(ROOT, p).replace(/\\/g, '/')
 function walk(dir, out = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name)
+    // 点开头的目录不是源码：src/.drafts 是候选稿（见 scripts/sheet.mjs 的 --dir）
+    if (e.name.startsWith('.'))
+      continue
     if (e.isDirectory())
       walk(p, out)
     else if (/\.(?:m?js|vue)$/.test(e.name))
