@@ -1,4 +1,4 @@
-import { GROUND, groundLine } from '../scene'
+import { ground, groundLine } from '../scene'
 import { stacked } from '../solid'
 
 // 地面雷达：碟形天线口朝右上（弦从 (6.5, 7) 到 (14.5, 15)，半圆向左下鼓出，圆心 (10.5, 11)），碟心一根馈源杆指向右上，杆端 (13, 8.5)；
@@ -13,22 +13,22 @@ const wave = (r) => {
 }
 const dish = `M6.5 7A${R} ${R} 0 0 0 14.5 15Z`
 const feed = `M10.5 11L${fx} ${fy}`
-const stand = `M6.5 ${GROUND}L10.5 ${11 + R}L14.5 ${GROUND}Z`
+const stand = stroke => `M6.5 ${ground(stroke)}L10.5 ${11 + R}L14.5 ${ground(stroke)}Z`
 
-export default () => [
-  groundLine,
+export default ({ stroke }) => [
+  groundLine(stroke),
   dish,
   feed,
-  stand,
+  stand(stroke),
   wave(3.5),
   wave(6),
 ]
 
 // 实心：碟和三脚架各一块，碟画在前面，三脚架顶端顺着碟底让出 GAP 的缝；馈源杆、两道波和地平线照旧是线
-export const fill = () => [
-  ...stacked(stand, dish),
+export const fill = ({ stroke }) => [
+  ...stacked(stand(stroke), dish),
   feed,
   wave(3.5),
   wave(6),
-  groundLine,
+  groundLine(stroke),
 ]

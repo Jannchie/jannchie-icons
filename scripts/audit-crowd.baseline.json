@@ -17,17 +17,6 @@
   "align-center-both": [
     "bold @(12, 12)"
   ],
-  "apartment": [
-    "bold @(10, 8.5)",
-    "bold @(14, 11.5)",
-    "bold @(14, 8.5)",
-    "bold @(17, 11.5)",
-    "bold @(17, 8.5)",
-    "bold @(19.5, 13)",
-    "bold @(4.5, 13)",
-    "bold @(7, 11.5)",
-    "bold @(7, 8.5)"
-  ],
   "arrange-bring-forward": [
     "bold @(12, 12)"
   ],
@@ -285,21 +274,12 @@
     "bold @(12, 14.3)",
     "bold @(12, 7.8)"
   ],
-  "building": [
-    "bold @(10, 10.5)",
-    "bold @(10, 7.5)",
-    "bold @(14, 10.5)",
-    "bold @(14, 7.5)"
-  ],
   "business-suit": [
     "bold @(12, 11.8)"
   ],
   "butterfly-small": [
     "regular @(15.7, 12.5)",
     "regular @(8.3, 12.5)"
-  ],
-  "cafe": [
-    "bold @(12, 7)"
   ],
   "cake": [
     "bold @(12, 9.5)",
@@ -537,12 +517,7 @@
     "regular @(12, 12.7)"
   ],
   "church": [
-    "bold @(12, 13.1)",
-    "bold @(17.5, 16)",
-    "bold @(6.5, 16)",
-    "regular @(12, 13.1)",
-    "regular @(17.5, 16)",
-    "regular @(6.5, 16)"
+    "bold @(12, 13.4)"
   ],
   "circle-list": [
     "bold @(14.8, 15)",
@@ -830,7 +805,7 @@
     "regular @(10.5, 16.5)"
   ],
   "garage": [
-    "bold @(12, 16.5)"
+    "bold @(12, 16.7)"
   ],
   "gauge-list": [
     "bold @(14.8, 15)",
@@ -890,8 +865,7 @@
     "regular @(13.5, 13.5)"
   ],
   "gym": [
-    "bold @(14.5, 11.5)",
-    "bold @(9.5, 11.5)"
+    "bold @(12, 12)"
   ],
   "hachiware": [
     "bold @(12, 12.4)",
@@ -963,14 +937,6 @@
     "bold @(11, 11.5)",
     "regular @(11, 11.5)"
   ],
-  "hospital": [
-    "bold @(12, 17.5)"
-  ],
-  "hotel": [
-    "bold @(12, 12)",
-    "bold @(12, 13.5)",
-    "bold @(9, 13.5)"
-  ],
   "html": [
     "bold @(12, 12)",
     "bold @(12, 8.5)"
@@ -989,10 +955,6 @@
   ],
   "iso": [
     "bold @(12, 12)"
-  ],
-  "japanese-castle": [
-    "bold @(17, 14)",
-    "bold @(7, 14)"
   ],
   "json": [
     "bold @(12, 12)",
@@ -1083,8 +1045,7 @@
     "bold @(7, 8)"
   ],
   "lighthouse": [
-    "bold @(12, 8)",
-    "regular @(12, 15)"
+    "bold @(12, 8)"
   ],
   "list-clock": [
     "bold @(15.5, 15.5)"
@@ -1256,15 +1217,12 @@
     "regular @(17.8, 4.3)"
   ],
   "mosque": [
-    "bold @(19.5, 13.2)",
-    "bold @(4.5, 13.2)"
+    "bold @(19, 12.9)",
+    "bold @(5, 12.9)"
   ],
   "motorcycle": [
     "bold @(15.8, 12)",
     "regular @(9.1, 11.5)"
-  ],
-  "museum": [
-    "bold @(12, 6.9)"
   ],
   "music-list": [
     "bold @(14.8, 15)",
@@ -1298,9 +1256,8 @@
   ],
   "pagoda": [
     "bold @(12, 12)",
-    "bold @(12, 20.5)",
     "bold @(12, 7)",
-    "regular @(12, 12)"
+    "regular @(12, 7)"
   ],
   "panda": [
     "bold @(15.2, 12.3)",
@@ -1352,13 +1309,6 @@
   ],
   "police-car": [
     "bold @(12.5, 5.5)"
-  ],
-  "police-station": [
-    "bold @(12, 15.5)",
-    "bold @(12, 8.3)"
-  ],
-  "post-office": [
-    "bold @(12, 11)"
   ],
   "power-bank": [
     "bold @(12, 12)"
@@ -1689,8 +1639,7 @@
     "bold @(8, 9.5)"
   ],
   "school": [
-    "bold @(12, 13.2)",
-    "regular @(12, 13.2)"
+    "bold @(12, 12.2)"
   ],
   "scooter": [
     "bold @(5.5, 18.5)"
@@ -1808,9 +1757,6 @@
     "bold @(13.1, 13)",
     "regular @(11.6, 9.8)"
   ],
-  "shrine": [
-    "bold @(12, 17.5)"
-  ],
   "size-xxl": [
     "bold @(12, 12)"
   ],
@@ -1819,7 +1765,7 @@
     "regular @(12, 14)"
   ],
   "skyscraper": [
-    "bold @(12, 20.5)"
+    "bold @(12, 21)"
   ],
   "sparkle-list": [
     "bold @(14.8, 15)",
@@ -1848,9 +1794,6 @@
   ],
   "stem-xin": [
     "bold @(12, 5.5)"
-  ],
-  "store": [
-    "bold @(9.5, 17)"
   ],
   "strawberry": [
     "bold @(12, 14.5)",
@@ -1915,12 +1858,6 @@
   ],
   "toolbox": [
     "bold @(12, 14)"
-  ],
-  "train-station": [
-    "bold @(12, 11.5)",
-    "bold @(12, 8)",
-    "regular @(12, 11.5)",
-    "regular @(12, 8)"
   ],
   "tram": [
     "bold @(12, 6)",
@@ -2046,9 +1983,6 @@
   "wind-turbine": [
     "bold @(12, 15.8)",
     "regular @(16.2, 10.6)"
-  ],
-  "windmill": [
-    "bold @(12, 18)"
   ],
   "window": [
     "bold @(12, 12)",
