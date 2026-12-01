@@ -11,19 +11,11 @@
     "bold @(13.5, 12)",
     "regular @(13.5, 12)"
   ],
-  "abacus": [
-    "bold @(12, 12)",
-    "bold @(12, 9.5)"
-  ],
   "airplay": [
     "bold @(12, 11)"
   ],
   "align-center-both": [
     "bold @(12, 12)"
-  ],
-  "any-to-any": [
-    "bold @(17, 11)",
-    "regular @(8.3, 14.3)"
   ],
   "apartment": [
     "bold @(10, 8.5)",
@@ -71,28 +63,6 @@
   "astronaut": [
     "bold @(12, 10.8)",
     "bold @(12, 11)"
-  ],
-  "audio-classification": [
-    "bold @(11.9, 12)",
-    "bold @(17.8, 11.8)",
-    "bold @(3, 12)",
-    "bold @(7, 12)",
-    "regular @(11.9, 12)"
-  ],
-  "audio-text-to-text": [
-    "bold @(3, 7)",
-    "bold @(7, 7)",
-    "regular @(11.9, 12)",
-    "regular @(6, 14)"
-  ],
-  "audio-to-audio": [
-    "bold @(15, 12)",
-    "bold @(19, 12)",
-    "bold @(3, 12)",
-    "bold @(7, 12)"
-  ],
-  "automatic-speech-recognition": [
-    "regular @(11.9, 12)"
   ],
   "award": [
     "bold @(9.5, 17.7)",
@@ -248,6 +218,9 @@
     "bold @(9.3, 12.6)"
   ],
   "brain": [
+    "bold @(12, 12)"
+  ],
+  "brain-circuit": [
     "bold @(12, 12)"
   ],
   "brain-cyborg": [
@@ -437,20 +410,6 @@
   "chat-ellipsis": [
     "bold @(12, 10)",
     "bold @(8.8, 10)"
-  ],
-  "chat-ellipsis-badge": [
-    "bold @(14.1, 15.5)",
-    "bold @(17.3, 15.5)"
-  ],
-  "chat-ellipsis-badge-top": [
-    "bold @(15.3, 4.3)",
-    "bold @(18, 4.3)"
-  ],
-  "chat-exclaim-badge": [
-    "bold @(20.5, 11.8)"
-  ],
-  "chat-exclaim-badge-top": [
-    "bold @(20.5, 5.8)"
   ],
   "chat-gauge-badge": [
     "bold @(17.3, 12.8)",
@@ -687,12 +646,6 @@
   "deer": [
     "regular @(12, 14)"
   ],
-  "depth-estimation": [
-    "bold @(18, 14.3)",
-    "regular @(11.9, 12)",
-    "regular @(18, 10.5)",
-    "regular @(6, 12)"
-  ],
   "dice-6": [
     "bold @(16.3, 12)",
     "bold @(16.3, 7.8)",
@@ -704,11 +657,6 @@
   ],
   "diff": [
     "bold @(12, 17)"
-  ],
-  "document-question-answering": [
-    "regular @(11.9, 12)",
-    "regular @(6, 16.3)",
-    "regular @(6, 7)"
   ],
   "domino": [
     "bold @(12, 12)",
@@ -757,15 +705,6 @@
     "bold @(15, 17)",
     "bold @(18, 14)"
   ],
-  "feature-extraction": [
-    "bold @(16.3, 12)",
-    "bold @(18, 10)",
-    "bold @(18, 12)",
-    "bold @(19.8, 12)",
-    "bold @(6, 9)",
-    "regular @(16.3, 12)",
-    "regular @(19.8, 12)"
-  ],
   "file-clock": [
     "bold @(12, 13.5)",
     "regular @(12, 13.5)"
@@ -802,10 +741,6 @@
   ],
   "file-puzzle": [
     "bold @(12, 12)"
-  ],
-  "fill-mask": [
-    "bold @(6, 9)",
-    "regular @(14.8, 13.5)"
   ],
   "firecracker": [
     "bold @(14.5, 8.6)",
@@ -1031,9 +966,6 @@
   "hospital": [
     "bold @(12, 17.5)"
   ],
-  "hot-dog": [
-    "bold @(12, 12)"
-  ],
   "hotel": [
     "bold @(12, 12)",
     "bold @(12, 13.5)",
@@ -1046,69 +978,10 @@
   "igloo": [
     "bold @(12, 12.5)"
   ],
-  "image-classification": [
-    "bold @(11.1, 12)",
-    "bold @(17.8, 11.8)",
-    "regular @(11.9, 12)",
-    "regular @(6, 12)"
-  ],
-  "image-feature-extraction": [
-    "bold @(16.3, 12)",
-    "bold @(18, 10)",
-    "bold @(18, 12)",
-    "bold @(19.8, 12)",
-    "regular @(16.3, 12)",
-    "regular @(19.8, 12)",
-    "regular @(6, 12)"
-  ],
   "image-list": [
     "bold @(14.8, 15)",
     "bold @(14.8, 18)",
     "bold @(14.8, 21)"
-  ],
-  "image-segmentation": [
-    "bold @(11.1, 12)",
-    "regular @(11.9, 12)",
-    "regular @(6, 12)"
-  ],
-  "image-text-to-image": [
-    "bold @(11, 11.9)",
-    "bold @(5.3, 8.9)",
-    "regular @(11.9, 12)",
-    "regular @(18, 12)",
-    "regular @(6, 14)",
-    "regular @(6, 7)"
-  ],
-  "image-text-to-text": [
-    "bold @(5.3, 8.9)",
-    "regular @(11.9, 12)",
-    "regular @(6, 14)",
-    "regular @(6, 7)"
-  ],
-  "image-text-to-video": [
-    "bold @(11, 11.9)",
-    "bold @(5.3, 8.9)",
-    "regular @(11.9, 12)",
-    "regular @(6, 14)",
-    "regular @(6, 7)"
-  ],
-  "image-to-3d": [
-    "regular @(6, 12)"
-  ],
-  "image-to-image": [
-    "bold @(11.1, 12)",
-    "regular @(11.9, 12)",
-    "regular @(18, 12)",
-    "regular @(6, 12)"
-  ],
-  "image-to-text": [
-    "regular @(11.9, 12)",
-    "regular @(6, 12)"
-  ],
-  "image-to-video": [
-    "bold @(11.1, 12)",
-    "regular @(11.9, 12)",
-    "regular @(6, 12)"
   ],
   "iron": [
     "bold @(14.2, 11)",
@@ -1142,9 +1015,6 @@
   ],
   "keyboard-escape": [
     "bold @(13, 13)"
-  ],
-  "keypoint-detection": [
-    "regular @(6, 12)"
   ],
   "kimono": [
     "bold @(12, 12)"
@@ -1300,11 +1170,6 @@
   "markdown": [
     "bold @(12, 12)"
   ],
-  "mask-generation": [
-    "bold @(11.1, 12)",
-    "regular @(11.9, 12)",
-    "regular @(6, 12)"
-  ],
   "medal-1": [
     "bold @(12, 15)"
   ],
@@ -1349,20 +1214,6 @@
   "monitor-ellipsis": [
     "bold @(12, 10)",
     "bold @(8.8, 10)"
-  ],
-  "monitor-ellipsis-badge": [
-    "bold @(16.1, 15.8)",
-    "bold @(18.5, 15.8)"
-  ],
-  "monitor-ellipsis-badge-top": [
-    "bold @(15.3, 4.3)",
-    "bold @(18, 4.3)"
-  ],
-  "monitor-exclaim-badge": [
-    "bold @(20.5, 11.8)"
-  ],
-  "monitor-exclaim-badge-top": [
-    "bold @(20.5, 5.8)"
   ],
   "monitor-gauge-badge-top": [
     "regular @(17, 7.5)"
@@ -1441,13 +1292,6 @@
   "notebook-pen": [
     "bold @(10, 11.5)",
     "bold @(10, 8.5)"
-  ],
-  "object-detection": [
-    "bold @(15.5, 14.5)",
-    "bold @(15.5, 9.5)",
-    "bold @(20.5, 14.5)",
-    "bold @(20.5, 9.5)",
-    "regular @(6, 12)"
   ],
   "onion": [
     "bold @(12, 15)"
@@ -1733,10 +1577,6 @@
   "python": [
     "bold @(12, 12.5)"
   ],
-  "question-answering": [
-    "regular @(11.9, 12)",
-    "regular @(6, 16.3)"
-  ],
   "rabbit": [
     "bold @(12.2, 11.7)",
     "regular @(12.2, 11.7)"
@@ -1872,9 +1712,6 @@
   ],
   "sensor-mft": [
     "bold @(6.5, 12)"
-  ],
-  "sentence-similarity": [
-    "regular @(6, 14)"
   ],
   "shield-clock": [
     "bold @(12, 11)",
@@ -2031,10 +1868,6 @@
     "bold @(12, 15.5)",
     "bold @(12, 8.5)"
   ],
-  "summarization": [
-    "regular @(11.9, 12)",
-    "regular @(6, 12)"
-  ],
   "sunglasses": [
     "bold @(7, 13.3)",
     "regular @(12, 9.5)"
@@ -2055,21 +1888,8 @@
     "regular @(15.9, 15.9)",
     "regular @(7.9, 7.3)"
   ],
-  "table-question-answering": [
-    "regular @(11.9, 12)",
-    "regular @(6, 16.3)"
-  ],
   "tablet": [
     "bold @(12, 12)"
-  ],
-  "tabular-classification": [
-    "bold @(11.1, 12)",
-    "bold @(17.8, 11.8)",
-    "regular @(11.9, 12)",
-    "regular @(6, 12)"
-  ],
-  "tabular-regression": [
-    "regular @(6, 12)"
   ],
   "tada": [
     "bold @(16, 8)"
@@ -2084,40 +1904,6 @@
   "teacup": [
     "bold @(10.5, 11)"
   ],
-  "text-classification": [
-    "bold @(11.9, 12)",
-    "bold @(17.8, 11.8)",
-    "bold @(6, 9)",
-    "regular @(11.9, 12)"
-  ],
-  "text-generation": [
-    "regular @(11.9, 12)",
-    "regular @(8.3, 14.3)"
-  ],
-  "text-ranking": [
-    "bold @(6, 9)",
-    "regular @(11.9, 12)"
-  ],
-  "text-to-3d": [
-    "bold @(6, 9)"
-  ],
-  "text-to-audio": [
-    "bold @(6, 9)"
-  ],
-  "text-to-image": [
-    "bold @(11.9, 12)",
-    "bold @(6, 9)",
-    "regular @(11.9, 12)",
-    "regular @(18, 12)"
-  ],
-  "text-to-speech": [
-    "bold @(6, 9)"
-  ],
-  "text-to-video": [
-    "bold @(17, 12)",
-    "bold @(6, 9)",
-    "regular @(11.9, 12)"
-  ],
   "theater-masks": [
     "bold @(8.5, 14.4)"
   ],
@@ -2129,22 +1915,6 @@
     "bold @(12, 8.5)",
     "bold @(15.5, 12)",
     "bold @(8.5, 12)"
-  ],
-  "time-series-forecasting": [
-    "bold @(16.3, 14)",
-    "regular @(16.3, 14)",
-    "regular @(19.3, 12.8)",
-    "regular @(20.5, 11.3)",
-    "regular @(6, 12)"
-  ],
-  "token-classification": [
-    "bold @(11.1, 11.5)",
-    "bold @(17.8, 11.8)",
-    "regular @(11.9, 12)",
-    "regular @(2.8, 13.5)",
-    "regular @(6, 13.5)",
-    "regular @(6, 9.5)",
-    "regular @(9.3, 13.5)"
   ],
   "toolbox": [
     "bold @(12, 14)"
@@ -2163,9 +1933,6 @@
     "bold @(12, 17.3)",
     "bold @(12, 6.7)"
   ],
-  "translation": [
-    "bold @(6, 9)"
-  ],
   "tulip": [
     "bold @(12, 9.1)",
     "regular @(12, 9.1)"
@@ -2178,12 +1945,6 @@
     "bold @(3.6, 6.3)",
     "bold @(6.3, 3.6)",
     "regular @(8.9, 8.9)"
-  ],
-  "unconditional-image-generation": [
-    "bold @(11.1, 12.3)",
-    "regular @(11.9, 12)",
-    "regular @(18, 12)",
-    "regular @(8.3, 14.3)"
   ],
   "unit-airborne": [
     "bold @(12, 12)"
@@ -2249,40 +2010,10 @@
   "vest": [
     "bold @(15, 14)"
   ],
-  "video-classification": [
-    "bold @(11.1, 12)",
-    "bold @(17.8, 11.8)",
-    "bold @(5, 12)",
-    "regular @(11.9, 12)",
-    "regular @(8.5, 12)"
-  ],
   "video-list": [
     "bold @(14.8, 15)",
     "bold @(14.8, 18)",
     "bold @(14.8, 21)"
-  ],
-  "video-text-to-text": [
-    "regular @(11.9, 12)",
-    "regular @(6, 14)"
-  ],
-  "video-to-video": [
-    "bold @(17, 12)",
-    "bold @(5, 12)",
-    "regular @(11.9, 12)",
-    "regular @(8.5, 12)"
-  ],
-  "visual-document-retrieval": [
-    "bold @(6, 9)"
-  ],
-  "visual-question-answering": [
-    "bold @(5.3, 8.9)",
-    "regular @(11.9, 12)",
-    "regular @(6, 16.3)",
-    "regular @(6, 7)"
-  ],
-  "voice-activity-detection": [
-    "bold @(3, 12)",
-    "bold @(7, 12)"
   ],
   "wallet": [
     "bold @(12, 12)",
@@ -2403,28 +2134,11 @@
     "regular @(12, 8.2)",
     "regular @(13.7, 10.6)"
   ],
+  "xylophone": [
+    "regular @(9.8, 19.5)"
+  ],
   "yaml": [
     "bold @(12, 12)",
     "regular @(12, 12)"
-  ],
-  "zero-shot-classification": [
-    "bold @(11.9, 12)",
-    "bold @(17.8, 11.8)",
-    "regular @(11.9, 12)"
-  ],
-  "zero-shot-image-classification": [
-    "bold @(11, 11.7)",
-    "bold @(17.8, 11.8)",
-    "bold @(5.3, 8.9)",
-    "regular @(11.9, 12)",
-    "regular @(6, 7)"
-  ],
-  "zero-shot-object-detection": [
-    "bold @(15.5, 14.5)",
-    "bold @(15.5, 9.5)",
-    "bold @(20.5, 14.5)",
-    "bold @(20.5, 9.5)",
-    "bold @(5.3, 8.9)",
-    "regular @(6, 7)"
   ]
 }

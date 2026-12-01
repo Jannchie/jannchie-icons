@@ -14,5 +14,6 @@ const pupil = eye(8, 7.75, 1.5)
 
 export default () => [body, ...SEGMENTS.map(([a, b]) => through(a, b, 0)), ...feelers, pupil]
 
-// 实心：身子一块，五道节线两头都挖穿（切成一节一节的），眼睛挖空；长须照旧是线
-export const fill = ({ stroke }) => [solid(body), knock([...SEGMENTS.map(([a, b]) => through(a, b, stroke * 2)), pupil]), ...feelers]
+// 实心：身子一整块，不挖节线，只挖眼睛；长须照旧是线
+// 实心版靠剪影认：蜷起来的弯月身子 + 尖的额剑 + 分叉的尾扇 + 两根长须已经够了，壳上的节留给描边版（挖穿五道节线在 16px 下碎成一串小块）
+export const fill = () => [solid(body), knock(pupil), ...feelers]

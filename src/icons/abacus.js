@@ -1,18 +1,16 @@
-import { frame } from '../geometry'
-import { dot } from '../scene'
+import { circle } from '../geometry'
 
-// 算盘：方框（墨迹 3–21，线宽变粗往里长）+ 一道横梁（9.5）把上下两档分开 + 三根竖档（7.5 / 12 / 16.5，细线）
-// + 算珠（直径 2.5 的点）：上档每根一颗，下档每根两颗，有的靠梁、有的落底，像正在拨的样子
-const box = (radius, stroke) => frame(stroke, Math.min(radius, 2), [3, 3, 21, 21])
-const RODS = [7.5, 12, 16.5]
-// 下档两颗算珠的位置：靠梁（上拨）或落底
-const UP = [12.25, 15.5]
-const DOWN = [14.5, 17.75]
-const LOWER = [UP, DOWN, [12.25, 17.75]]
-const beads = RODS.flatMap((x, i) => [dot(x, 6.5, 2.5), ...LOWER[i].map(y => dot(x, y, 2.5))])
-const beam = stroke => `M${3 + stroke / 2} 9.5H${21 - stroke / 2}`
-const rods = stroke => RODS.map(x => ({ d: `M${x} ${3 + stroke / 2}V${21 - stroke / 2}`, thin: true }))
+// 算盘：左右两根立柱 + 三根横档，每根横档上串着两颗圆珠，各自靠向一边
+// 立柱墨迹 3–4.5 / 19.5–21（线宽变粗往里长），上下 2.25–21.75（高 19.5 = 16px 下 13 像素）；
+// 三根横档隔 7.5（16px 下 5 像素）：y 4.5 / 12 / 19.5；珠子是填实的圆，墨迹直径 4.5（3 像素；不用点：点随字重变大，粗字重下两颗珠子会粘在一起），同一根档上的两颗隔开 1 像素（中心隔 6），16px 下不连成一条粗杠
+// 和 sliders（每根线上只有一个旋钮、没有立柱）区分开：这里有两根立柱，每根档上一串珠子
+const ROWS = [[4.5, [8.25, 14.25]], [12, [9.75, 15.75]], [19.5, [8.25, 14.25]]]
 
-export default ({ radius, stroke }) => [box(radius, stroke), beam(stroke), ...rods(stroke), ...beads]
-
-// 没有实心版：框里挖出算珠的白点像骰子，连竖档一起挖又糊成一串；实心变体直接用描边版
+export default ({ stroke }) => {
+  const h = stroke / 2
+  return [
+    `M${3 + h} ${2.25 + h}V${21.75 - h}`,
+    `M${21 - h} ${2.25 + h}V${21.75 - h}`,
+    ...ROWS.flatMap(([y, xs]) => [`M${3 + h} ${y}H${21 - h}`, ...xs.map(x => ({ d: circle(x, y, 2.25 - h), fill: true }))]),
+  ]
+}
