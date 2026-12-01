@@ -44,6 +44,12 @@ How icons are drawn on the 24 × 24 canvas. Naming rules are in [naming.md](nami
 
 - Leave a visible gap of at least 0.5 between strokes at regular and 0.25 at bold. `pnpm audit:icons` reports smaller gaps, but they are a hint: accept crowding that does not hurt recognition.
 
+## Drawing
+
+- Show the object, not the action, and use the convention people already know (gear for settings, magnifier for search). A concept of its own is a known object plus a badge.
+- Lay out every icon from this grid and the series' shared parts. Never write out path data remembered from another icon library: it copies a licensed drawing and carries that library's proportions.
+- Center asymmetric shapes by their visual mass, not their bounding box.
+
 ## Fill variant
 
 - An icon gets a fill version by exporting `fill` next to its default export. It receives `{ radius, stroke, weight, sharp }` and returns paths like the outline, marked with the helpers in `src/solid.js`:
@@ -67,3 +73,5 @@ How icons are drawn on the 24 × 24 canvas. Naming rules are in [naming.md](nami
 
 - `pnpm margins [name prefix...]` lists the ink margins of every icon (or of the named ones).
 - `pnpm audit:icons` runs the grid, cap and crowding audits against their baselines.
+- `pnpm sheet <name prefix...> --with a,b` renders a PNG contact sheet into `.sheets/`: each icon at 96 px with the canvas and 2-unit padding drawn, and hinted at 24 and 16 px with hard pixels, outline and fill. `--with` adds neighbors to every page. Options: `--weight`, `--radius`, `--dark`, `--out`. `pnpm sheet --grid [--fill] [name prefix...]` renders a compact overview, 120 icons a page at 24 and 16 px, for a pass over the whole library. Sharp-corner dots (zero-length square caps) do not show on sheets; librsvg drops them, browsers draw them.
+- The numbers do not show whether an icon reads. Look at every new or redrawn icon on a sheet next to 2–3 neighbors: icons of the same series, or of similar shape (a new round icon beside `clock` or `globe`). Check that it can be named at 16 px without its label, that it looks as large and as dark as the neighbors, that gaps stay open at 16 px, and that the fill still reads as the object.

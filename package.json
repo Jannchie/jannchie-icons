@@ -10,6 +10,7 @@
     "audit:caps": "node --import ./scripts/node-ext.mjs scripts/audit-caps.mjs",
     "audit:crowd": "node --import ./scripts/node-ext.mjs scripts/audit-crowd.mjs",
     "audit:icons": "node scripts/audit-icons.mjs",
+    "sheet": "node --import ./scripts/node-ext.mjs scripts/sheet.mjs",
     "margins": "node --import ./scripts/node-ext.mjs scripts/margins.mjs",
     "brand": "node --import ./scripts/node-ext.mjs scripts/brand.mjs",
     "build:packages": "node --import ./scripts/node-ext.mjs scripts/build-packages.mjs && pnpm build:components",

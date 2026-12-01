@@ -18,3 +18,4 @@ packages/svg/svg-bold
 packages/svg/svg-sharp
 packages/svg/sprite*.svg
 packages/svg/names.json
+.sheets
