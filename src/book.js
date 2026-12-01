@@ -2,7 +2,7 @@
 // 墨迹框左右 4–20、上下 2–22，以画布中线对称；线宽变粗时外缘不动、往里长（见 docs/design.md），h 是半个线宽
 // 页线在封面底边上方 5（线宽 1 时落在 16.5 上）；封面左上角是半径 2.5 的书脊圆弧，左下角圆角 1.5
 // 页线从书脊处顺着竖边起笔（起点切线朝上，比左下圆角的起点高 1），线头落在竖边的直段里，尖角模式下不会从左下圆角外侧冒出来
-import { fillDraw, fillSymbol, ledgeBelow } from './badge-room'
+import { ledgeBelow } from './badge-room'
 import { blocked } from './clearance'
 import { asBadge, fitBadge, roomOnBottom } from './corner'
 import { badgeFill, solid } from './solid'
@@ -41,8 +41,8 @@ export function withBadgeTop(name, draw, tone, radius, stroke, { fill = false } 
   // 实心版：主体在角标四周让出一圈缝、朝右上整片让掉，角标画回去；角标下面到页线挖出的缝（封面墨迹下缘 page − h）
   // 要留一段够厚的封面，不然页线上面只剩一道细条（见 badge-room.js）
   if (fill) {
-    const { k, at } = fit(...fillSymbol(name, draw), ledgeBelow(stroke, f.page - stroke / 2))
-    return badgeFill(fillParts(radius, stroke), asBadge(tone(fillDraw(name, draw)(at, k, radius)), name), 'top')
+    const { k, at } = fit(name, draw, ledgeBelow(stroke, f.page - stroke / 2))
+    return badgeFill(fillParts(radius, stroke), asBadge(tone(draw(at, k, radius)), name), 'top')
   }
   const { k, at, shape } = fit(name, draw)
   const right = blocked(shape, 'y', f.r, stroke)

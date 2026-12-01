@@ -5,7 +5,6 @@
 // 线宽变粗时外缘不动、往里长（h 是半个线宽）
 // 右下角标：盾的右下是一段收向底尖的曲线，没有横平竖直的边可以按区间断开（各系列用的 blocked 只处理轴对齐的边），
 // 所以改用一个隐藏的遮挡框：角标外形外扩一圈，框里的盾线删掉、框边附近的线断开（clip 按 GAP + 线宽留缝）
-import { fillDraw, fillSymbol } from './badge-room'
 import { asBadge, centerBadge } from './corner'
 import { badgeFill, solid } from './solid'
 
@@ -53,8 +52,8 @@ const FILL_CENTER = [18, 17.5]
 const FILL_LIMIT = 21.5
 export function withBadge(name, draw, tone, radius, stroke, { fill = false } = {}) {
   if (fill) {
-    const { k, at } = centerBadge(...fillSymbol(name, draw), radius, stroke, FILL_CENTER, FILL_LIMIT, GROW)
-    return badgeFill(fillParts(radius, stroke), asBadge(tone(fillDraw(name, draw)(at, k, radius)), name), 'bottom')
+    const { k, at } = centerBadge(name, draw, radius, stroke, FILL_CENTER, FILL_LIMIT, GROW)
+    return badgeFill(fillParts(radius, stroke), asBadge(tone(draw(at, k, radius)), name), 'bottom')
   }
   const { k, at, shape } = centerBadge(name, draw, radius, stroke, BADGE_CENTER, 22, GROW)
   // 遮挡框取符号实际墨迹（中心线）的外接框：按 outlines 的近似外形会比墨迹大（对勾、云），线断得太早

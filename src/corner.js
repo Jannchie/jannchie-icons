@@ -80,7 +80,29 @@ const outward = (name, { right, bottom, top }) => {
 const SIBLINGS = [['arrowUp', 'arrowDown', 'arrowLeft', 'arrowRight']]
 const siblingsOf = name => SIBLINGS.find(g => g.includes(name)) ?? [name]
 
+// 扁的、窄的符号（减号、省略号、感叹号）按自己的墨迹贴角，就和外框的边贴成一条：中间只隔一道缝，读成断开的边、一排虚线的边。
+// 改按占位符号摆：位置、大小、外框的断口都按占位符号算，符号按自己的 cornerScale 画在占位符号的中心，浮在断开的角里
+const STAND_IN = { minus: 'plus', ellipsis: 'plus', exclaim: 'question' }
+
 export function fitBadge(name, draw, radius, stroke, anchor, ok = () => true, grow = 1, minFit = MIN_FIT) {
+  const proxy = STAND_IN[name]
+  if (proxy) {
+    const fit = fitBadge(proxy, symbols[proxy], radius, stroke, anchor, ok, grow, minFit)
+    const k = fit.k / cornerScale[proxy] * cornerScale[name]
+    // 断口按一个方框算：占位符号和符号本身墨迹（中心线）的外接框。按墨迹算的话外框只在横杠、竖条旁边断开，
+    // 剩下的边一直伸到符号旁边，符号还是像接在边上；按方框断开，角上空出一整块，符号浮在里面
+    // 方框也写成采样点（四边每 0.25 一个点），按墨迹算断口、让位的地方（clearance.js 的 blocked、badge-room.js 的 inkBox、定位针）照常用
+    const ink = [...fit.shape.pts, ...inkOf(draw, fit.at, k, radius)]
+    const xs = ink.map(p => p[0])
+    const ys = ink.map(p => p[1])
+    const [x0, y0, x1, y1] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+    const edge = (a, b) => {
+      const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.25))
+      return Array.from({ length: n + 1 }, (_, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n])
+    }
+    const pts = [...edge([x0, y0], [x1, y0]), ...edge([x1, y0], [x1, y1]), ...edge([x1, y1], [x0, y1]), ...edge([x0, y1], [x0, y0])]
+    return { k, at: fit.at, shape: { ...fit.shape, pts } }
+  }
   anchor = outward(name, anchor)
   const place1 = (n, d, s) => {
     const k = cornerScale[n] * s

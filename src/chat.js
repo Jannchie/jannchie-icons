@@ -2,7 +2,7 @@
 // 墨迹框左右 2–22、上下 3–21，以画布中线对称：主体墨迹 2–22 × 3–17，尾尖墨迹到 21；
 // 线宽变粗时外缘不动、往里长（见 docs/design.md），h 是半个线宽。线宽 1 时主体四边都落在 .5 上
 // 尾巴：主体底边往下 4、45° 斜下，尾尖在 x 6，斜边在底边上的起点（尾巴根部）x 10，给右下角标留出底边（尾尖、底边都随线宽各收半个线宽，落差不变）
-import { fillDraw, fillSymbol, ledgeAbove, ledgeBelow, leftOf } from './badge-room'
+import { ledgeAbove, ledgeBelow, leftOf } from './badge-room'
 import { blocked } from './clearance'
 import { asBadge, fitBadge, roomBelow, roomOnBottom, roomOnRight } from './corner'
 import { crisp, rounded } from './geometry'
@@ -36,8 +36,8 @@ export function withBadge(name, draw, tone, radius, stroke, { fill = false } = {
   // 实心版：主体在角标四周让出一圈缝、朝右下整片让掉，角标画回去（见 badge-room.js）。
   // 让掉的部分从角标最左的墨迹一直拖到底边，所以角标左缘的让位要离开尾巴根部（底边至少留 1），上面也要留一段够厚的气泡
   if (fill) {
-    const { k, at } = fit(...fillSymbol(name, draw), s => leftOf(stroke, root + stroke / 2 + 1)(s) && ledgeAbove(stroke, 3)(s))
-    return badgeFill(fillParts(radius, stroke), asBadge(tone(fillDraw(name, draw)(at, k, radius)), name), 'bottom')
+    const { k, at } = fit(name, draw, s => leftOf(stroke, root + stroke / 2 + 1)(s) && ledgeAbove(stroke, 3)(s))
+    return badgeFill(fillParts(radius, stroke), asBadge(tone(draw(at, k, radius)), name), 'bottom')
   }
   const { k, at, shape } = fit(name, draw)
   const right = blocked(shape, 'y', r, stroke)
@@ -65,8 +65,8 @@ export function withBadgeTop(name, draw, tone, radius, stroke, { fill = false } 
   }, GROW)
   // 实心版：主体在角标四周让出一圈缝、朝右上整片让掉，角标画回去；角标下面到气泡下缘 17 要留一段够厚的气泡（见 badge-room.js）
   if (fill) {
-    const { k, at } = fit(...fillSymbol(name, draw), ledgeBelow(stroke, 17))
-    return badgeFill(fillParts(radius, stroke), asBadge(tone(fillDraw(name, draw)(at, k, radius)), name), 'top')
+    const { k, at } = fit(name, draw, ledgeBelow(stroke, 17))
+    return badgeFill(fillParts(radius, stroke), asBadge(tone(draw(at, k, radius)), name), 'top')
   }
   const { k, at, shape } = fit(name, draw)
   const right = blocked(shape, 'y', r, stroke)

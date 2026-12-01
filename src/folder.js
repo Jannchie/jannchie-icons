@@ -3,13 +3,12 @@
 // 宽 21、高 18 都是 3 的倍数：16px 下（1 单位 = 2/3 像素）四条外缘能同时落在像素边界上（原来宽 20，16px 下总有一边发灰）。
 // 文件夹是横长的宽主体，左右按 design.md 的例外放到离边 1.5
 // 标签页右端在 x 9，45° 斜边往下 3 接到本体顶边（线宽 1 时本体顶边落在 6.5 上，横线清晰）
-import { fillDraw, fillSymbol, ledgeAbove } from './badge-room'
+import { ledgeAbove } from './badge-room'
 import { blocked } from './clearance'
 import { asBadge, fitBadge, roomOnRight } from './corner'
 import { rounded } from './geometry'
 import { badgeFill, solid } from './solid'
 import { inset } from './inset'
-import { plus } from './symbols'
 
 function frame(stroke) {
   const h = stroke / 2
@@ -39,8 +38,8 @@ export function withBadge(name, draw, tone, radius, stroke, { fill = false } = {
   const fit = (n, d, more = () => true) => fitBadge(n, d, radius, stroke, { right: 22, bottom: 22 }, s => roomOnRight(stroke, r, body)(s) && more(s), GROW)
   // 实心版：主体在角标四周让出一圈缝、朝右下整片让掉，角标画回去；角标上面到本体上缘要留一段够厚的本体（见 badge-room.js）
   if (fill) {
-    const { k, at } = fit(...fillSymbol(name, draw), ledgeAbove(stroke, body - h))
-    return badgeFill(fillParts(radius, stroke), asBadge(tone(fillDraw(name, draw)(at, k, radius)), name), 'bottom')
+    const { k, at } = fit(name, draw, ledgeAbove(stroke, body - h))
+    return badgeFill(fillParts(radius, stroke), asBadge(tone(draw(at, k, radius)), name), 'bottom')
   }
   const { k, at, shape } = fit(name, draw)
   const right = blocked(shape, 'y', r, stroke)
@@ -58,9 +57,8 @@ export function withBadgeTop(name, draw, tone, radius, stroke, { fill = false } 
     const top = blocked(s, 'x', body, stroke)
     return !top || top[0] >= tabSlope
   }, GROW)
-  // 减号只有一横：按自己的墨迹把上缘贴到 2 会浮在本体顶边上方 4 格、读成多出来的一条线；
-  // 改用加号的位置、大小和让位（两者 cornerScale 相同；减号就是加号的那一横，在本体顶边上方 0.75，顶边和右边照样在它附近断开）
-  const { k, at, shape } = name === 'minus' ? fit('plus', plus) : fit(name, draw)
+  // 减号按加号的位置摆（corner.js 的 STAND_IN）：按自己的墨迹把上缘贴到 2 会浮在本体顶边上方 4 格、读成多出来的一条线
+  const { k, at, shape } = fit(name, draw)
   const right = blocked(shape, 'y', r, stroke)
   const top = blocked(shape, 'x', body, stroke)
   // 大符号的断口会一直延伸到标签页斜边下端附近：剩下的顶边不到 1.5 就不画，轮廓停在斜边下端

@@ -5,7 +5,7 @@
 // 折角：翻折线（竖线 x FOLD_X、横线 y FOLD_Y）是固定的中心线，不随线宽动；纸张的斜边从 (FOLD_X, 顶边) 连到 (右边, FOLD_Y)，
 // 两端各随线宽收半个线宽，所以始终是 45°（常规线宽下折角 4.5）。
 // 翻折线的中心线取在 .75 上（14.25 / 8.25）：常规线宽 1.5 在 16px 下是 1 像素，中心线在 .75 + 1.5n 上才正好占满一列像素
-import { fillDraw, fillSymbol, ledgeAbove } from './badge-room'
+import { ledgeAbove } from './badge-room'
 import { blocked } from './clearance'
 import { asBadge, fitBadge, roomOnBottom, roomOnRight } from './corner'
 import { crisp, rounded } from './geometry'
@@ -52,8 +52,8 @@ export function withBadge(name, draw, tone, radius, stroke, { fill = false } = {
   // 实心版：主体在角标四周让出一圈缝、朝右下整片让掉，角标画回去；角标上面到翻折线挖出的缝（FOLD_Y + h）
   // 要留一段够厚的纸，不然折角下面只剩一道细条（见 badge-room.js）
   if (fill) {
-    const { k, at } = fit(...fillSymbol(name, draw), ledgeAbove(stroke, FOLD_Y + stroke / 2))
-    return badgeFill(fillParts(radius, stroke), asBadge(tone(fillDraw(name, draw)(at, k, radius)), name), 'bottom')
+    const { k, at } = fit(name, draw, ledgeAbove(stroke, FOLD_Y + stroke / 2))
+    return badgeFill(fillParts(radius, stroke), asBadge(tone(draw(at, k, radius)), name), 'bottom')
   }
   const { k, at, shape } = fit(name, draw)
   const right = blocked(shape, 'y', r, stroke)

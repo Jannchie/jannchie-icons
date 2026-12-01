@@ -251,6 +251,9 @@
   "blur": [
     "x 12"
   ],
+  "book-minus-badge-top": [
+    "y 7"
+  ],
   "book-open": [
     "x 12"
   ],
@@ -328,6 +331,9 @@
   "bridge": [
     "x 12"
   ],
+  "briefcase-minus-badge": [
+    "y 17"
+  ],
   "briefcase-plus-badge": [
     "x 17",
     "y 17"
@@ -352,6 +358,9 @@
     "x 20",
     "x 4",
     "x 8"
+  ],
+  "calendar-minus-badge": [
+    "y 17"
   ],
   "calendar-plus-badge": [
     "x 16",
@@ -412,6 +421,12 @@
     "x 3",
     "x 6",
     "x 8"
+  ],
+  "chat-minus-badge": [
+    "y 12"
+  ],
+  "chat-minus-badge-top": [
+    "y 8"
   ],
   "chat-plus-badge": [
     "x 17",
@@ -951,6 +966,7 @@
     "x 14.25",
     "x 19",
     "x 5",
+    "y 17",
     "y 2",
     "y 22",
     "y 6.75"
@@ -1565,7 +1581,8 @@
   ],
   "folder-minus-badge": [
     "x 2",
-    "x 22"
+    "x 22",
+    "y 17"
   ],
   "folder-minus-badge-top": [
     "x 2",
@@ -2311,6 +2328,9 @@
   "manga-shout-interrobang": [
     "x 15"
   ],
+  "map-pin-minus": [
+    "y 17"
+  ],
   "map-pin-plus": [
     "x 17",
     "y 17"
@@ -2611,10 +2631,12 @@
     "x 12"
   ],
   "monitor-minus-badge": [
-    "x 12"
+    "x 12",
+    "y 12"
   ],
   "monitor-minus-badge-top": [
-    "x 12"
+    "x 12",
+    "y 8"
   ],
   "monitor-music": [
     "x 12"

@@ -49,6 +49,7 @@ How icons are drawn on the 24 × 24 canvas. Naming rules are in [naming.md](nami
 - Show the object, not the action, and use the convention people already know (gear for settings, magnifier for search). A concept of its own is a known object plus a badge.
 - Lay out every icon from this grid and the series' shared parts. Never write out path data remembered from another icon library: it copies a licensed drawing and carries that library's proportions.
 - Center asymmetric shapes by their visual mass, not their bounding box.
+- Corner badges (`withBadge`, `withBadgeTop`, `fitBadge` in `src/corner.js`) sit with their ink against the corner, and the frame breaks a `GAP` around the ink. Flat or narrow marks (minus, ellipsis, exclamation) would then lie along a frame edge and read as a broken or dotted edge, so they take the place of a stand-in (`STAND_IN`: plus, or question for the exclamation): same position, size and break as the stand-in, with the break cut around a box rather than the ink, and the mark drawn at the stand-in's center, floating in the open corner.
 
 ## Fill variant
 

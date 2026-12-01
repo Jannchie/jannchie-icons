@@ -2,7 +2,7 @@
 // 墨迹框左右 3–21（方形主体收到 3）、上下 2–22（挂环顶在 2、外框底在 22），以画布中线对称；
 // 线宽变粗时外缘不动、往里长（见 docs/design.md），h 是半个线宽
 // 外框墨迹 3–21 × 4–22；表头线在外框顶边下 5（线宽 1 时落在 9.5 上）；挂环 x 7.5 / 16.5，从 2 往下穿过顶边，停在离表头线 2.5 处
-import { fillDraw, fillSymbol, inkBox, ledgeAbove } from './badge-room'
+import { inkBox, ledgeAbove } from './badge-room'
 import { GAP, rectAround } from './clearance'
 import { asBadge, fitBadge, roomOnBottom, roomOnRight } from './corner'
 import { rounded } from './geometry'
@@ -42,13 +42,13 @@ export function withBadge(name, draw, tone, radius, stroke, { fill = false } = {
   // 缩到最小还差得多的（锁、拼图这类缩放吸在网格上、缩不下去的符号，粗线宽下的大符号），那一条整个让掉：
   // 从角标让位的左缘往右、表头线的缝往下全部挖空，格子区收成左边完整的一块，角标单独占右下
   if (fill) {
-    const { k, at, shape } = fit(...fillSymbol(name, draw), ledgeAbove(stroke, head + h))
+    const { k, at, shape } = fit(name, draw, ledgeAbove(stroke, head + h))
     const parts = fillParts(radius, stroke)
     if (!ledgeAbove(stroke, head + h, 0.5)(shape)) {
       const x = inkBox(shape, stroke)[0] - GAP
       parts.body.push(cutout(`M${x} ${head}H${r + stroke}V${b + stroke}H${x}Z`))
     }
-    return badgeFill(parts, asBadge(tone(fillDraw(name, draw)(at, k, radius)), name), 'bottom')
+    return badgeFill(parts, asBadge(tone(draw(at, k, radius)), name), 'bottom')
   }
   const { k, at, shape } = fit(name, draw)
   const outline = rectAround(shape, stroke, [l, t, r, b])

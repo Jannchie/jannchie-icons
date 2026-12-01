@@ -2,7 +2,7 @@
 // 墨迹框左右 2–22、上下 3–21，和文件夹一样（宽高比也和旧版的信封一样），以画布中线对称；
 // 线宽变粗时外缘不动、往里长（见 docs/design.md），h 是半个线宽；线宽 1 时四边中心线 2.5 / 21.5 / 3.5 / 20.5，都落在 .5 上
 // 不取更扁的 20 × 16：右下角标（约 8.5 见方）贴到外框角上之后，顶会戳到 V 形封口，右边也只剩很短一截
-import { fillDraw, fillSymbol, minLedge } from './badge-room'
+import { minLedge } from './badge-room'
 import { blocked, GAP } from './clearance'
 import { asBadge, fitBadge, roomOnRight } from './corner'
 import { rounded } from './geometry'
@@ -55,8 +55,8 @@ export function withBadge(name, draw, tone, radius, stroke, { fill = false } = {
   const fit = (n, d, extra) => fitBadge(n, d, radius, stroke, { right: 22, bottom: 22 }, s => roomRight(s) && clearOfFlap(stroke, extra)(s), GROW)
   // 实心版：主体在角标四周让出一圈缝、朝右下整片让掉，角标画回去；封口挖出的缝和角标的让位之间要留 minLedge 厚的信封
   if (fill) {
-    const { k, at } = fit(...fillSymbol(name, draw), minLedge(stroke))
-    return badgeFill(fillParts(radius, stroke), asBadge(tone(fillDraw(name, draw)(at, k, radius)), name), 'bottom')
+    const { k, at } = fit(name, draw, minLedge(stroke))
+    return badgeFill(fillParts(radius, stroke), asBadge(tone(draw(at, k, radius)), name), 'bottom')
   }
   const { k, at, shape } = fit(name, draw, 0)
   const right = blocked(shape, 'y', r, stroke)

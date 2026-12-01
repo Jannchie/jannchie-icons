@@ -3,7 +3,7 @@
 // 线宽变粗时外缘不动、往里长（见 docs/design.md），h 是半个线宽。线宽 1 时屏幕四边和底座都落在 .5 上
 // 立杆是一条居中的竖线，放在 x 12：居中优先，线宽 1 时它落在整数上、1 倍屏略虚，可以接受；
 // 底座墨迹 8–16，以立杆为中心；立杆露出来的长度是 4 − 线宽（常规 2.5）
-import { fillDraw, fillSymbol, ledgeAbove, ledgeBelow, leftOf } from './badge-room'
+import { ledgeAbove, ledgeBelow, leftOf } from './badge-room'
 import { blocked, rectAroundTop } from './clearance'
 import { asBadge, fitBadge, roomBelow, roomOnRight } from './corner'
 import { rounded } from './geometry'
@@ -47,8 +47,8 @@ export function withBadge(name, draw, tone, radius, stroke, { fill = false } = {
   // 实心版：主体在角标四周让出一圈缝、朝右下整片让掉，角标画回去（见 badge-room.js）。
   // 让掉的部分从角标最左的墨迹一直拖到底边，所以角标左缘的让位要离开立杆（再留 0.5，不贴着立杆），上面也要留一段够厚的屏幕
   if (fill) {
-    const { k, at } = fit(...fillSymbol(name, draw), s => leftOf(stroke, pole + h + 0.5)(s) && ledgeAbove(stroke, 3)(s))
-    return badgeFill(fillParts(radius, stroke), asBadge(tone(fillDraw(name, draw)(at, k, radius)), name), 'bottom')
+    const { k, at } = fit(name, draw, s => leftOf(stroke, pole + h + 0.5)(s) && ledgeAbove(stroke, 3)(s))
+    return badgeFill(fillParts(radius, stroke), asBadge(tone(draw(at, k, radius)), name), 'bottom')
   }
   const { k, at, shape } = fit(name, draw)
   const right = blocked(shape, 'y', r, stroke)
@@ -70,8 +70,8 @@ export function withBadgeTop(name, draw, tone, radius, stroke, { fill = false } 
   }, GROW)
   // 实心版：主体在角标四周让出一圈缝、朝右上整片让掉，角标画回去；角标下面到屏幕下缘 17 要留一段够厚的屏幕（见 badge-room.js）
   if (fill) {
-    const { k, at } = fit(...fillSymbol(name, draw), ledgeBelow(stroke, 17))
-    return badgeFill(fillParts(radius, stroke), asBadge(tone(fillDraw(name, draw)(at, k, radius)), name), 'top')
+    const { k, at } = fit(name, draw, ledgeBelow(stroke, 17))
+    return badgeFill(fillParts(radius, stroke), asBadge(tone(draw(at, k, radius)), name), 'top')
   }
   const { k, at, shape } = fit(name, draw)
   return [
