@@ -1316,9 +1316,6 @@
   "parrot": [
     "regular @(9.4, 11.8)"
   ],
-  "pen": [
-    "bold @(16.6, 10.1)"
-  ],
   "penguin": [
     "regular @(10, 6.3)",
     "regular @(14, 6.3)"

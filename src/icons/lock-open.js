@@ -1,16 +1,16 @@
-import { rounded } from '../geometry'
 import { knock, solid } from '../solid'
+import { body, keyhole } from './lock'
 
-// 解锁：锁身 + 打开的锁梁
-export default ({ radius }) => [
-  rounded([[5, 10.5], [19, 10.5], [19, 20.5], [5, 20.5]], Math.min(radius, 2.5)),
-  'M8 10.5V7A4 4 0 0 1 15.75 5.75',
-  'M12 14.5V16.5',
-]
+// 解锁：和 lock 同一个锁身、同一道锁梁（两腿 7.5 / 16.5、半径 4.5、顶 2），
+// 锁梁右边停在水平线往上 25° 处，右腿没有了：线头离锁身顶约 4
+const shackle = (stroke) => {
+  const h = stroke / 2
+  const cy = 6.5 + h
+  const a = 25 * Math.PI / 180
+  return `M7.5 ${10 + h}V${cy}A4.5 4.5 0 0 1 ${+(12 + 4.5 * Math.cos(a)).toFixed(3)} ${+(cy - 4.5 * Math.sin(a)).toFixed(3)}`
+}
+
+export default ({ radius, stroke }) => [body(radius, stroke), shackle(stroke), keyhole]
 
 // 实心：锁身一块，挖掉锁孔；锁梁照旧是线
-export const fill = ({ radius }) => [
-  solid(rounded([[5, 10.5], [19, 10.5], [19, 20.5], [5, 20.5]], Math.min(radius, 2.5))),
-  knock('M12 14.5V16.5'),
-  'M8 10.5V7A4 4 0 0 1 15.75 5.75',
-]
+export const fill = ({ radius, stroke }) => [solid(body(radius, stroke)), knock(keyhole), shackle(stroke)]
