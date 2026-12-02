@@ -1,5 +1,5 @@
-import { rounded } from '../geometry'
-import { doorway, dot, ground, groundLine, lane, opening } from '../scene'
+import { lane, rounded } from '../geometry'
+import { doorway, dot, ground, groundLine, opening } from '../scene'
 import { knock, solid } from '../solid'
 
 // 酒店：高楼，楼顶招牌上一个 H，下面一排窗点，门居中

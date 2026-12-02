@@ -1,5 +1,5 @@
-import { rounded } from '../geometry'
-import { doorway, ground, groundLine, lane, opening } from '../scene'
+import { lane, rounded } from '../geometry'
+import { doorway, ground, groundLine, opening } from '../scene'
 import { knock, solid } from '../solid'
 
 // 医院：平顶，正中十字

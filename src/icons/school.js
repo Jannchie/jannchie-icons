@@ -1,5 +1,5 @@
-import { circle, rounded } from '../geometry'
-import { doorway, dot, ground, groundLine, lane, opening } from '../scene'
+import { circle, lane, rounded } from '../geometry'
+import { doorway, dot, ground, groundLine, opening } from '../scene'
 import { knock, solid } from '../solid'
 
 // 学校：两翼平顶，正中钟楼高出一截、45° 山墙，楼上一只钟，门在钟楼底下

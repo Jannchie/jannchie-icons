@@ -1,5 +1,5 @@
-import { rounded } from '../geometry'
-import { doorway, dot, ground, groundLine, lane, opening } from '../scene'
+import { lane, rounded } from '../geometry'
+import { doorway, dot, ground, groundLine, opening } from '../scene'
 import { knock, solid } from '../solid'
 
 // 公寓楼：宽矮的平顶楼，檐口出挑，三层窗点每层四扇，门居中（门那一层只留两侧的窗）

@@ -1,5 +1,5 @@
-import { rounded } from '../geometry'
-import { doorway, ground, groundLine, lane, opening } from '../scene'
+import { lane, rounded } from '../geometry'
+import { doorway, ground, groundLine, opening } from '../scene'
 import { knock, solid } from '../solid'
 
 // 餐厅：檐口出挑的平顶楼（同 post-office：檐口外缘顶 2.5、左右墨迹 2–22，墙外缘 3–21），墙上挂一副刀叉，门在下面正中（外缘 9–15、顶 16）。

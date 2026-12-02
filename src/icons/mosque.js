@@ -1,5 +1,5 @@
-import { crisp, rounded } from '../geometry'
-import { dot, ground, groundLine, lane } from '../scene'
+import { crisp, lane, rounded } from '../geometry'
+import { dot, ground, groundLine } from '../scene'
 import { hole, stacked } from '../solid'
 
 // 清真寺：正中洋葱顶，顶尖一颗圆点压在尖上当顶饰（离开尖的话中间只剩一道窄缝）；两侧尖顶宣礼塔，正中拱门；宣礼塔塔尖不随全局圆角

@@ -1,5 +1,5 @@
-import { crisp, rounded } from '../geometry'
-import { doorway, ground, groundLine, lane, opening } from '../scene'
+import { crisp, lane, rounded } from '../geometry'
+import { doorway, ground, groundLine, opening } from '../scene'
 import { hole, knock, solid } from '../solid'
 
 // 商店：45° 梯形遮阳棚，中间两条竖线分出三片，左门右窗；棚两端的尖角不随全局圆角

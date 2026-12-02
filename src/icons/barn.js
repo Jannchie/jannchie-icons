@@ -1,5 +1,5 @@
-import { crisp, rounded } from '../geometry'
-import { doorway, dot, ground, groundLine, lane, opening } from '../scene'
+import { crisp, lane, rounded } from '../geometry'
+import { doorway, dot, ground, groundLine, opening } from '../scene'
 import { knock, solid } from '../solid'
 
 // 谷仓：折线形（复折式）屋顶，草料窗一个点，大门带 X 形斜撑；屋顶折角不随全局圆角，门框保持直角好让斜撑顶进角里

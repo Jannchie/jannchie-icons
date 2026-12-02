@@ -1,5 +1,5 @@
-import { rounded } from '../geometry'
-import { doorway, ground, groundLine, lane, opening } from '../scene'
+import { lane, rounded } from '../geometry'
+import { doorway, ground, groundLine, opening } from '../scene'
 import { solid } from '../solid'
 
 // 住宅：45° 尖顶，屋脊在 2.5；屋檐线头的墨迹正好到 2 / 22（和地平线一样宽），墙从屋面上取交点

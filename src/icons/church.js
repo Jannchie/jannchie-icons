@@ -1,6 +1,6 @@
 import { GAP } from '../clearance'
-import { circle, crisp, rounded } from '../geometry'
-import { ground, groundLine, lane } from '../scene'
+import { circle, crisp, lane, rounded } from '../geometry'
+import { ground, groundLine } from '../scene'
 import { clear, hole, knock, solid } from '../solid'
 
 // 教堂：正中尖塔顶十字，两侧斜顶侧殿靠在塔上；塔里一扇圆窗、一扇拱门

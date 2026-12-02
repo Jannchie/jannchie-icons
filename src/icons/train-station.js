@@ -1,5 +1,5 @@
-import { circle, rounded } from '../geometry'
-import { doorway, ground, groundLine, lane, opening } from '../scene'
+import { circle, lane, rounded } from '../geometry'
+import { doorway, ground, groundLine, opening } from '../scene'
 import { hole, solid } from '../solid'
 
 // 车站：拱形大棚，拱里一只钟；拱脚一道挑檐，两墙落地，正中大门

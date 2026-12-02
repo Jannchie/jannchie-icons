@@ -46,6 +46,20 @@ export function frame(stroke, radius, [x0, y0, x1, y1]) {
   return rounded([[x0 + h, y0 + h], [x1 - h, y0 + h], [x1 - h, y1 - h], [x0 + h, y1 - h]], radius)
 }
 
+// lane：排在 1.5 一格的格子里的一条横线或竖线的中心线（常规线宽 1.5 = 16px 的 1 像素：每条线正好占一格，16px 下各条边都清楚；
+// 竖线的墨迹边取 3 + 1.5n，横线的取 22 − 1.5n 或 3 + 1.5n，见 docs/design.md 的 Pixel alignment）。
+// edge 是常规字重下这条线朝外那一侧的墨迹边，dir 是往里的方向（+1 朝右 / 朝下，−1 朝左 / 朝上）。
+// 一格宽 1.5，两条边里总有一条落在整数上：就固定那一条，线宽往另一边长——细字重下中心线落在 .5 上（24px 下清楚），
+// 常规字重下外缘都在 edge。edge 在整数上是外缘固定；在 .5 上是里缘固定（粗字重往外长半格，细字重往里收半格）；
+// 其余的（格子之外的细节）固定中心线
+export function lane(edge, dir, stroke) {
+  if (Number.isInteger(edge))
+    return edge + dir * stroke / 2
+  if (Number.isInteger(edge + dir * 1.5))
+    return edge + dir * (1.5 - stroke / 2)
+  return edge + dir * 0.75
+}
+
 // 直线段 a→b，起点往外伸 e0、终点往外伸 e1（实心版里把挖空线穿出外轮廓，切得干净）
 export function through([ax, ay], [bx, by], e0, e1 = e0) {
   const l = Math.hypot(bx - ax, by - ay)

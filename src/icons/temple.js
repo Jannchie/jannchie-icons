@@ -1,6 +1,6 @@
-import { rounded } from '../geometry'
+import { lane, rounded } from '../geometry'
 import { eaves } from '../roofs'
-import { doorway, ground, groundLine, lane, opening } from '../scene'
+import { doorway, ground, groundLine, opening } from '../scene'
 import { solid } from '../solid'
 
 // 寺院：一层宽大的飞檐屋顶，屋脊两端的鸱尾上翘；墙身和门居中

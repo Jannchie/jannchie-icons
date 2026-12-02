@@ -1,5 +1,5 @@
-import { rounded } from '../geometry'
-import { doorway, ground, groundLine, lane, opening } from '../scene'
+import { lane, rounded } from '../geometry'
+import { doorway, ground, groundLine, opening } from '../scene'
 import { knock, solid } from '../solid'
 
 // 邮局：平顶楼，檐口出挑，墙上挂一只信封，门在下面

@@ -1,5 +1,5 @@
-import { crisp, rounded } from '../geometry'
-import { doorway, ground, groundLine, lane, opening } from '../scene'
+import { crisp, lane, rounded } from '../geometry'
+import { doorway, ground, groundLine, opening } from '../scene'
 import { knock, solid } from '../solid'
 
 // 咖啡馆：store 那样的 45° 梯形遮阳棚，但矮一格（外缘顶 2.5、底 7），墙外缘 3–21；

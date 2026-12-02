@@ -1,5 +1,5 @@
-import { crisp, rounded } from '../geometry'
-import { ground, groundLine, lane } from '../scene'
+import { crisp, lane, rounded } from '../geometry'
+import { ground, groundLine } from '../scene'
 import { knock, solid } from '../solid'
 
 // 灯塔：向上收分的塔身、两道色环；顶上灯室加尖顶（塔尖不随全局圆角），两侧各两道光束；塔身的斜角不随全局圆角

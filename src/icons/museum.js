@@ -1,5 +1,5 @@
-import { rounded } from '../geometry'
-import { ground, groundLine, lane } from '../scene'
+import { lane, rounded } from '../geometry'
+import { ground, groundLine } from '../scene'
 import { knock, solid } from '../solid'
 import { base, pediment } from './bank'
 

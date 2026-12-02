@@ -1,6 +1,6 @@
-import { crisp, rounded } from '../geometry'
+import { crisp, lane, rounded } from '../geometry'
 import { eaves } from '../roofs'
-import { dot, ground, groundLine, lane } from '../scene'
+import { dot, ground, groundLine } from '../scene'
 import { knock, solid } from '../solid'
 
 // 天守阁：向上收分的石垣，上面两层飞檐，屋脊两端的鯱上翘；石垣的斜角不随全局圆角

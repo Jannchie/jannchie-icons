@@ -1,4 +1,4 @@
-import { num, rounded } from './geometry'
+import { lane, num, rounded } from './geometry'
 import { DOT } from './line-widths'
 import { hole } from './solid'
 
@@ -14,17 +14,7 @@ export const groundLine = stroke => `M${2 + stroke / 2} ${ground(stroke)}H${22 -
 // 站在地平线上的东西，横竖线都排在 1.5 一格的格子里：竖线的墨迹边在 3 + 1.5n、横线的在 22 − 1.5n 上
 // （常规线宽 1.5 = 16px 的 1 像素：每条线正好占一格，和地平线同一个相位，16px 下各条边都清楚）。
 // 宽建筑的墙外缘 3–21（18 宽），中等的 4.5–19.5（15 宽），平顶外缘 2.5（高 19.5 = 16px 的 13 像素）。
-// lane：一条线的中心线。edge 是常规字重下这条线朝外那一侧的墨迹边，dir 是往里的方向（+1 朝右 / 朝下，−1 朝左 / 朝上）。
-// 一格宽 1.5，两条边里总有一条落在整数上：就固定那一条，线宽往另一边长——细字重下中心线落在 .5 上（24px 下清楚），
-// 常规字重下外缘都在 edge。edge 在整数上是外缘固定；在 .5 上是里缘固定（粗字重往外长半格，细字重往里收半格）；
-// 其余的（格子之外的细节）固定中心线
-export function lane(edge, dir, stroke) {
-  if (Number.isInteger(edge))
-    return edge + dir * stroke / 2
-  if (Number.isInteger(edge + dir * 1.5))
-    return edge + dir * (1.5 - stroke / 2)
-  return edge + dir * 0.75
-}
+// 每条线的中心线用 geometry.js 的 lane(edge, dir, stroke) 取
 
 // 点（窗户、列表圆点、散点等）：零长度路径，用独立的线宽画成实心点，不跟随全局线宽
 // 圆头时是圆点，尖角时是方点；size 是点的直径

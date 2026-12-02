@@ -1,5 +1,5 @@
-import { rounded } from '../geometry'
-import { dot, ground, lane } from '../scene'
+import { lane, rounded } from '../geometry'
+import { dot, ground } from '../scene'
 import { knock, solid } from '../solid'
 
 // 门：落在地面上的门板（外缘 6–18 × 2.5–22，两条竖边落到地面线上）+ 右侧门把手（x 14）；地面线比门板两边各宽出 3（墨迹 3–21）
