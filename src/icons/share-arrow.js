@@ -2,9 +2,10 @@ import { rounded } from '../geometry'
 import { solid } from '../solid'
 
 // 分享（箭头）：向右的空心粗箭头，箭头两翼 45°，箭杆从左下弯上来
+// 原造型放大约 1.15 倍：箭头两翼 7 → 8（3.25–19.25），尖在 21.5；箭杆的尾巴甩到 (3, 19.75)；整体上下居中
 // 箭头部分是折线（跟随圆角），箭杆上下两条边用曲线，下边比上边弯得更低，像从左下甩上来
-const head = radius => rounded([[13.5, 9.5], [13.5, 5], [20.5, 12], [13.5, 19], [13.5, 14.5]], Math.min(radius, 1.5), false)
-const shaft = 'M13.5 9.5C8 9.5 4 13 4 19.5C6 16 9.5 14.5 13.5 14.5'
+const head = radius => rounded([[13.5, 8.25], [13.5, 3.25], [21.5, 11.25], [13.5, 19.25], [13.5, 14.25]], Math.min(radius, 1.5), false)
+const shaft = 'M13.5 8.25C7.5 8.25 3 12.25 3 19.75C5.25 15.75 9 14.25 13.5 14.25'
 
 export default ({ radius }) => [
   head(radius),
@@ -13,5 +14,5 @@ export default ({ radius }) => [
 
 // 实心：箭头和箭杆围成的整块填实（箭杆反着接在箭头末端，闭合成一条路径）
 export const fill = ({ radius }) => [
-  solid(`${head(radius)}C9.5 14.5 6 16 4 19.5C4 13 8 9.5 13.5 9.5Z`),
+  solid(`${head(radius)}C9 14.25 5.25 15.75 3 19.75C3 12.25 7.5 8.25 13.5 8.25Z`),
 ]

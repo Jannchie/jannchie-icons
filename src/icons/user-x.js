@@ -1,16 +1,10 @@
-import { circle } from '../geometry'
-import { solid } from '../solid'
 import { danger } from '../tone'
+import { figure, figureSolid } from '../user'
 
-// 删除用户：和添加用户同一个人形（往左挪）+ 右侧叉（16.25–20.75 × 8.25–12.75，同一条路径里交叉）
-export default () => [
-  circle(9, 8, 3.5),
-  'M2.5 20A6.5 6 0 0 1 15.5 20',
-  ...danger(['M16.25 8.25L20.75 12.75M20.75 8.25L16.25 12.75']),
-]
+// 删除用户：和添加用户同一个人形 + 右侧叉（16.5–20.5 × 7.5–11.5，同一条路径里交叉）
+const cross = ['M16.5 7.5L20.5 11.5M20.5 7.5L16.5 11.5']
+
+export default ({ stroke }) => [...figure(stroke), ...danger(cross)]
 
 // 实心：头填实、肩膀封口填实；叉照旧是线
-export const fill = () => [
-  solid([circle(9, 8, 3.5), 'M2.5 20A6.5 6 0 0 1 15.5 20Z']),
-  ...danger(['M16.25 8.25L20.75 12.75M20.75 8.25L16.25 12.75']),
-]
+export const fill = ({ stroke }) => [figureSolid(stroke), ...danger(cross)]

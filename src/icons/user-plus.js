@@ -1,16 +1,12 @@
-import { circle } from '../geometry'
-import { solid } from '../solid'
 import { success } from '../tone'
+import { figure, figureSolid } from '../user'
 
 // 添加用户：用户往左挪 + 右侧加号
-export default ({ radius }) => [
-  circle(9, 8, 3.5),
-  'M2.5 20A6.5 6 0 0 1 15.5 20',
-  ...success(['M18.5 8V13', 'M16 10.5H21']),
-]
+// 人像见 src/user.js：头和 user 一样大（外缘直径 10.5、顶 2），肩膀外缘 2–16、底 22；
+// 加号在头的右边偏下（中心 (18.5, 9.5)、臂长 2.25，墨迹 15.5–21.5），离头的墨迹 1.25
+const plus = ['M18.5 7.25V11.75', 'M16.25 9.5H20.75']
+
+export default ({ stroke }) => [...figure(stroke), ...success(plus)]
 
 // 实心：头填实、肩膀封口填实；加号照旧是线
-export const fill = () => [
-  solid([circle(9, 8, 3.5), 'M2.5 20A6.5 6 0 0 1 15.5 20Z']),
-  ...success(['M18.5 8V13', 'M16 10.5H21']),
-]
+export const fill = ({ stroke }) => [figureSolid(stroke), ...success(plus)]

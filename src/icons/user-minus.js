@@ -1,16 +1,10 @@
-import { circle } from '../geometry'
-import { solid } from '../solid'
 import { danger } from '../tone'
+import { figure, figureSolid } from '../user'
 
-// 移除用户：和添加用户同一个人形（往左挪）+ 右侧减号
-export default () => [
-  circle(9, 8, 3.5),
-  'M2.5 20A6.5 6 0 0 1 15.5 20',
-  ...danger(['M16 10.5H21']),
-]
+// 移除用户：和添加用户同一个人形 + 右侧减号（和 user-plus 的加号同一个位置）
+const minus = ['M16.25 9.5H20.75']
+
+export default ({ stroke }) => [...figure(stroke), ...danger(minus)]
 
 // 实心：头填实、肩膀封口填实；减号照旧是线
-export const fill = () => [
-  solid([circle(9, 8, 3.5), 'M2.5 20A6.5 6 0 0 1 15.5 20Z']),
-  ...danger(['M16 10.5H21']),
-]
+export const fill = ({ stroke }) => [figureSolid(stroke), ...danger(minus)]

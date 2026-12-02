@@ -2,14 +2,16 @@ import { rounded } from '../geometry'
 import { triangle } from '../media'
 import { solid } from '../solid'
 
-// 上一首：下一首的镜像
-const h = 12
-const bar = 5.5
-const base = 18.5 // 竖直底边落在 .5 上
-
-export default ({ radius }) => [
-  rounded(triangle(base, h, -1), radius),
-  `M${bar} ${12 - h / 2}V${12 + h / 2}`,
+// 上一首：下一首的镜像（墨迹 3–21 × 4.5–19.5）
+const H = 15
+const parts = (radius, stroke) => [
+  rounded(triangle(21 - stroke / 2, H, -1), radius),
+  `M${3 + stroke / 2} ${12 - H / 2 + 0.75}V${12 + H / 2 - 0.75}`,
 ]
 
-export const fill = ({ radius }) => [solid(rounded(triangle(base, h, -1), radius)), `M${bar} ${12 - h / 2}V${12 + h / 2}`]
+export default ({ radius, stroke }) => parts(radius, stroke)
+
+export const fill = ({ radius, stroke }) => {
+  const [tri, bar] = parts(radius, stroke)
+  return [solid(tri), bar]
+}
