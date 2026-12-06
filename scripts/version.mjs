@@ -35,4 +35,4 @@ for (const dir of PACKAGES) {
   writeFileSync(file, out)
   console.log(`${file}: ${version} → ${next}`)
 }
-console.log(`\nNext: pnpm brand, node scripts/release-notes.mjs --title v${next} --changelog, commit, then git tag v${next} && git push origin main v${next}`)
+console.log(`\nNext: pnpm meta ${next}, pnpm brand, node scripts/release-notes.mjs --title v${next} --changelog, commit, then git tag v${next} && git push origin main v${next}`)

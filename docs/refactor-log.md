@@ -23,28 +23,23 @@
 | 8 | 默认档位（圆角 2、常规）只在 `src/options.js` 定义一次 | 构建脚本、预览站里按下标或数值各写一遍的默认值 | — |
 | 9 | 独立复审后的修正：名字前缀一个都没匹配上就报错（旧写法 `--baseline <文件>` 原来会按 0 个图标跑完、以 0 退出）；架构测试覆盖动态导入和 `&&` 后的命令 | — | `iconNames` 报错 |
 | 10 | Vue / React 类型声明里 `hinting` 的注释改成默认关闭（实现和 README 早就是关闭） | 过期注释 | — |
+| 11 | `updated.json` 和发版说明用同一个标准：有快照的版本只看输出（描边或实心变了），没快照的才看文件；`pnpm meta <版本>` 发版前重新生成 `since.json` / `updated.json` | 加实心版、只改注释也记成「更新」 | 发版步骤（README、`version.mjs` 的提示） |
 
 ## 待确认（需要产品决策或会影响并行工作）
 
-1. **`src/meta/since.json`、`updated.json` 和生成器不同步**：在当前代码上跑 `node scripts/gen-since.mjs` 会改动约 2000 行
-   （`updated.json` 上次重新生成是 2026-10-16）。这两份数据进了核心包的 `./meta`，重新生成会改变已发布的元数据，
-   建议在下一次发版时跑一遍并把它加进发版步骤。
-2. **`updated.json` 的「更新」是否要排除只改文件、不改输出的情况**：现在是「文件改过」或「输出快照变了」都算，
-   所以给 1722 个图标加实心版那次，它们全都记成了更新。发版说明已经改成只看快照；`updated.json` 要不要同样处理，需要决定。
-3. **`src/` 按层拆子目录**（`src/engine/`、`src/draw/`、`src/site/`）：边界现在靠测试保证。搬目录要改三千个图标的导入路径，
+1. **`src/` 按层拆子目录**（`src/engine/`、`src/draw/`、`src/site/`）：边界现在靠测试保证。搬目录要改三千个图标的导入路径，
    会和正在并行加图标的会话冲突，建议在没有并行会话时一次做完，或者不做。
-4. **加一个分类要改三个文件**（`categories.js` 的规则、`i18n.js` 的标题、`category-icons.js` 的代表图标）。
+2. **加一个分类要改三个文件**（`categories.js` 的规则、`i18n.js` 的标题、`category-icons.js` 的代表图标）。
    合成一个分类清单能让改动集中，但这三个文件也是加图标的会话最常改的地方，同样建议挑时间做。
-5. **站点、README、manifest 里的「3,000+」**：发版时手工更新五处。可以让 `pnpm brand` 一起改，但取整规则（向下取到千位？百位？）要定。
-
-6. **给类型声明加类型检查**：核心包的 `.d.ts` 由 `build-packages.mjs` 的模板字符串生成，Vue / React 的是手写的，
+3. **站点、README、manifest 里的「3,000+」**：发版时手工更新五处。可以让 `pnpm brand` 一起改，但取整规则（向下取到千位？百位？）要定。
+4. **给类型声明加类型检查**：核心包的 `.d.ts` 由 `build-packages.mjs` 的模板字符串生成，Vue / React 的是手写的，
    CI 里没有任何 `tsc` 检查（仓库也没有 TypeScript 依赖）。`hinting` 的过期注释就是两份手写声明各抄一遍的结果。
    加 `typescript` 开发依赖并在 CI 里检查生成的声明，是下一项（共享类型）的前提。
 
 ## 任务池（还没做，按价值排序）
 
 - 核心包导出一个 `StyleOptions`（radius、weight、variant + 颜色），`SvgOptions`、`PathsOptions` 和 Vue / React 的
-  `IconDefaults` 都扩展它，选项说明只写一份，默认值从 `src/options.js` 生成。依赖上面第 6 项的类型检查。
+  `IconDefaults` 都扩展它，选项说明只写一份，默认值从 `src/options.js` 生成。依赖上面第 4 项的类型检查。
 
 - `App.vue`（近千行）里的设置持久化、网址同步、滚动高亮可以拆成几个 composable；需要在浏览器里逐项回归，价值中等。
 - `App.vue` 的搜索框图标手写了一份 SVG 属性，没有走 `IconSvg`（样式类名不同，改了要看页头样式）。

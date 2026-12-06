@@ -78,7 +78,7 @@ CI (`.github/workflows/ci.yml`) runs on every push and pull request: `pnpm build
 Releases are published from GitHub Actions with npm trusted publishing, only when a `v*` tag is pushed. The workflow checks that the tag matches both package versions, runs the tests and audits, dry-runs `npm publish` for both packages before publishing either, and then creates a GitHub Release whose notes list the added, redrawn, removed and renamed icons.
 
 1. `node scripts/version.mjs 0.6.0` sets the version in both `packages/*/package.json`.
-2. `pnpm brand` refreshes the banner, OG image and icon count.
+2. `pnpm meta 0.6.0` regenerates `src/meta/since.json` and `updated.json` (the version each icon was added in and last changed in); `pnpm brand` refreshes the banner, OG image and icon count.
 3. `node scripts/release-notes.mjs --title v0.6.0 --changelog` adds the icon changes since the last tag to `CHANGELOG.md`.
 4. `pnpm test && pnpm audit:icons`, then commit.
 5. `git tag v0.6.0 && git push origin main v0.6.0`.

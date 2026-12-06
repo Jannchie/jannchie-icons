@@ -1,5 +1,7 @@
 // 生成 src/meta/since.json：每个图标第一次随哪个版本发布；和 src/meta/updated.json：最近一次改动随哪个版本发布。
 // 可以反复运行（发版、加图标、改图标之后再跑一遍）。
+// 用法：node scripts/gen-since.mjs           工作区里还没发布的图标、改动记成 "next"
+//       node scripts/gen-since.mjs 0.22.0    发版前：记成要发的这个版本（pnpm meta 0.22.0）
 //
 // 做法：按版本从旧到新列出每个发布点 src/icons/ 下的文件，图标记在第一个包含它的版本上；
 // 当前工作区里有、但还没进任何发布的图标记成 "next"（下一个版本）。
@@ -11,10 +13,15 @@ import { writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ALIASES } from '../src/aliases.js'
-import { changedFiles, changedOutput, compareVersions, git, iconsAt } from './history.mjs'
+import { changedOutput, compareVersions, git, iconsAt } from './history.mjs'
 import { iconNames } from './icons.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const NEXT = process.argv[2]?.replace(/^v/, '') ?? 'next'
+if (NEXT !== 'next' && !/^\d+\.\d+\.\d+$/.test(NEXT)) {
+  console.error(`not a x.y.z version: ${NEXT}`)
+  process.exit(1)
+}
 
 const UNTAGGED = [{ version: '0.1.0', ref: 'ec790d9591837bfecb362adb6cb22bcf2e6a8399' }]
 
@@ -33,22 +40,21 @@ for (const [old, name] of Object.entries(ALIASES)) {
 }
 // 只收当前还在的图标（发布过又删掉、改名的不留）
 // iconNames 已按名字排好序
-const since = Object.fromEntries(iconNames().map(name => [name, first[name] ?? 'next']))
+const since = Object.fromEntries(iconNames().map(name => [name, first[name] ?? NEXT]))
 writeFileSync(join(root, 'src/meta/since.json'), `${JSON.stringify(since, null, 2)}\n`)
 
 // 最近一次更新的版本（src/meta/updated.json）：相邻两个发布点之间，图标的输出变了就记成后一个版本
-// - 两边都有输出快照（tests/__snapshots__/icons.json，v0.6.0 起）时比哈希：共用模块改动带来的变化也算上
-// - 另外图标文件本身改过也算（更早的版本没有快照，只能看文件）
-// 工作区相对最新发布点的变化记成 "next"；和加入版本相同（或更早）的不记
-const steps = [...releases.map(r => ({ version: r.version, ref: r.ref })), { version: 'next', ref: null }]
+// 和发版说明的「重画」同一个标准（history.mjs 的 changedOutput）：
+// - 两边都有输出快照（v0.6.0 起）时只比哈希：共用模块改动带来的变化算，只改注释、加实心版不算；
+//   实心版两边都有、且输出变了也算
+// - 更早的版本没有快照，只能看图标文件改没改
+// 工作区相对最新发布点的变化记成 NEXT（"next" 或命令行给的版本）；和加入版本相同（或更早）的不记
+const steps = [...releases.map(r => ({ version: r.version, ref: r.ref })), { version: NEXT, ref: null }]
 const last = {}
 for (let i = 1; i < steps.length; i++) {
   const [prev, cur] = [steps[i - 1], steps[i]]
   const before = new Set(iconsAt(prev.ref))
-  const changed = changedFiles(prev.ref, cur.ref)
-  const output = changedOutput(prev.ref, cur.ref)
-  if (output.exact)
-    output.names.forEach(name => changed.add(name))
+  const changed = new Set([...changedOutput(prev.ref, cur.ref).names, ...changedOutput(prev.ref, cur.ref, 'fill').names])
   for (const name of changed) {
     if (before.has(name))
       last[name] = cur.version
@@ -64,7 +70,7 @@ writeFileSync(join(root, 'src/meta/updated.json'), `${JSON.stringify(updated, nu
 console.log(`src/meta/updated.json: ${Object.keys(updated).length} icons updated after they were added`)
 
 const counts = {}
-const order = [...releases.map(r => r.version), 'next']
+const order = [...releases.map(r => r.version), NEXT]
 for (const v of Object.values(since))
   counts[v] = (counts[v] ?? 0) + 1
 console.log(`src/meta/since.json: ${Object.keys(since).length} icons`, Object.fromEntries(order.filter(v => counts[v]).map(v => [v, counts[v]])))
