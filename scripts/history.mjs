@@ -27,7 +27,16 @@ export const changedFiles = (from, to) => new Set(git('diff', '--name-only', fro
 // 输出快照 { 图标名: 哈希 }（默认设置下 toSvg 的结果，见 tests/snapshot.test.js、tests/fill.test.js）；
 // kind：'icons'（描边，v0.6.0 起）或 'fill'（实心）。那个版本还没有这份快照时为 null；
 // 实心版和它的快照一起在 v0.15.0 加入，有描边快照、没有实心快照的版本就是还没有实心版（空表）
+// 同一个版本会被前后相邻的两步各读一次，按 ref + kind 缓存（失败的 null 也缓存）
+const snapshots = new Map()
 export function snapshotAt(ref, kind = 'icons') {
+  const key = `${ref}:${kind}`
+  if (!snapshots.has(key))
+    snapshots.set(key, readSnapshot(ref, kind))
+  return snapshots.get(key)
+}
+
+function readSnapshot(ref, kind) {
   const file = `tests/__snapshots__/${kind}.json`
   try {
     if (!ref)
@@ -40,12 +49,19 @@ export function snapshotAt(ref, kind = 'icons') {
 }
 
 // 两个版本都有的图标里，输出真的变了的：两边都有快照时比哈希（共用模块改动带来的变化也算上，只改注释、加实心版不算）；
-// 有一边没有快照（太早的版本）时只能退回看文件改动。kind 同 snapshotAt；返回 { names, exact（是否按快照判断）}
+// 有一边没有快照（太早的版本）时只能退回看文件改动。kind 同 snapshotAt；返回图标名的 Set
 export function changedOutput(from, to, kind = 'icons') {
   const [a, b] = [snapshotAt(from, kind), snapshotAt(to, kind)]
   if (!a || !b)
-    return { names: changedFiles(from, to), exact: false }
-  return { names: new Set(Object.keys(b).filter(n => n in a && a[n] !== b[n])), exact: true }
+    return changedFiles(from, to)
+  return new Set(Object.keys(b).filter(n => n in a && a[n] !== b[n]))
+}
+
+// 重画：描边或实心的输出变了（两个版本都有的图标）。发版说明的「重画」和 updated.json 共用这一个标准
+export function redrawnBetween(from, to) {
+  const stroke = changedOutput(from, to)
+  // 没有描边快照的早期版本也没有实心快照，两次都会退回到同一份文件改动
+  return snapshotAt(from) && snapshotAt(to) ? new Set([...stroke, ...changedOutput(from, to, 'fill')]) : stroke
 }
 
 // 实心版的增减：from 到 to 之间新加了实心版、或去掉了实心版的图标（两个版本都有的图标才算）。没有快照时为 null

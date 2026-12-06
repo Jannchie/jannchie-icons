@@ -1,6 +1,6 @@
 // 发版说明：列出两个版本之间新增、重画、删除、改名的图标，以及实心版的增减
 // - 新增、删除：git diff --name-status 里 src/icons 的文件
-// - 重画：输出快照（tests/__snapshots__/icons.json、fill.json）的哈希变了的图标，见 history.mjs 的 changedOutput——
+// - 重画：输出快照（tests/__snapshots__/icons.json、fill.json）的哈希变了的图标，见 history.mjs 的 redrawnBetween——
 //   共用的系列模块改了形状也算，只改注释、加实心版不算；太早的版本没有快照，退回看文件改动
 // - 改名以两个版本之间 src/aliases.js 新增的条目为准（旧名 → 现名），git 的相似度检测（-M）只作兜底
 // 用法：
@@ -12,7 +12,7 @@
 //   --body           不带「## 标题」那一行（GitHub Release 的正文用）
 //   --changelog      写进 CHANGELOG.md：插在最前面，已有同名小节就替换
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { changedOutput, fillChanges, git, iconsAt } from './history.mjs'
+import { fillChanges, git, iconsAt, redrawnBetween } from './history.mjs'
 
 const REPO = 'https://github.com/Jannchie/jannchie-icons'
 
@@ -86,8 +86,7 @@ for (const line of git('diff', '--name-status', '-M', `${from}..${to}`, '--', 's
       removed.push(na)
   }
 }
-// 重画：描边或实心的输出变了（两个版本都有的图标）
-const redrawn = [...new Set([...changedOutput(from, to).names, ...changedOutput(from, to, 'fill').names])]
+const redrawn = [...redrawnBetween(from, to)]
 const fill = fillChanges(from, to)
 
 const code = names => names.sort().map(n => `\`${n}\``).join(', ')

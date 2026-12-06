@@ -4,7 +4,7 @@
 //       node scripts/gen-since.mjs 0.22.0    发版前：记成要发的这个版本（pnpm meta 0.22.0）
 //
 // 做法：按版本从旧到新列出每个发布点 src/icons/ 下的文件，图标记在第一个包含它的版本上；
-// 当前工作区里有、但还没进任何发布的图标记成 "next"（下一个版本）。
+// 当前工作区里有、但还没进任何发布的图标记成 NEXT（见用法）。
 // 按文件名判断；改名的图标（登记在 src/aliases.js）取旧名、新名里最早出现的版本。
 //
 // 发布点：git 里的 v* 标签；另外 0.1.0 发到了 npm 但没有打标签——
@@ -13,10 +13,11 @@ import { writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ALIASES } from '../src/aliases.js'
-import { changedOutput, compareVersions, git, iconsAt } from './history.mjs'
+import { compareVersions, git, iconsAt, redrawnBetween } from './history.mjs'
 import { iconNames } from './icons.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+// 只收 x.y.z：compareVersions 不认预发布后缀
 const NEXT = process.argv[2]?.replace(/^v/, '') ?? 'next'
 if (NEXT !== 'next' && !/^\d+\.\d+\.\d+$/.test(NEXT)) {
   console.error(`not a x.y.z version: ${NEXT}`)
@@ -44,18 +45,17 @@ const since = Object.fromEntries(iconNames().map(name => [name, first[name] ?? N
 writeFileSync(join(root, 'src/meta/since.json'), `${JSON.stringify(since, null, 2)}\n`)
 
 // 最近一次更新的版本（src/meta/updated.json）：相邻两个发布点之间，图标的输出变了就记成后一个版本
-// 和发版说明的「重画」同一个标准（history.mjs 的 changedOutput）：
+// 和发版说明的「重画」同一个标准（history.mjs 的 redrawnBetween）：
 // - 两边都有输出快照（v0.6.0 起）时只比哈希：共用模块改动带来的变化算，只改注释、加实心版不算；
 //   实心版两边都有、且输出变了也算
 // - 更早的版本没有快照，只能看图标文件改没改
-// 工作区相对最新发布点的变化记成 NEXT（"next" 或命令行给的版本）；和加入版本相同（或更早）的不记
+// 工作区相对最新发布点的变化记成 NEXT；和加入版本相同（或更早）的不记
 const steps = [...releases.map(r => ({ version: r.version, ref: r.ref })), { version: NEXT, ref: null }]
 const last = {}
 for (let i = 1; i < steps.length; i++) {
   const [prev, cur] = [steps[i - 1], steps[i]]
   const before = new Set(iconsAt(prev.ref))
-  const changed = new Set([...changedOutput(prev.ref, cur.ref).names, ...changedOutput(prev.ref, cur.ref, 'fill').names])
-  for (const name of changed) {
+  for (const name of redrawnBetween(prev.ref, cur.ref)) {
     if (before.has(name))
       last[name] = cur.version
   }
@@ -63,7 +63,7 @@ for (let i = 1; i < steps.length; i++) {
 const updated = {}
 for (const name of Object.keys(since)) {
   const v = last[name]
-  if (v && since[name] !== 'next' && (v === 'next' || compareVersions(v, since[name]) > 0))
+  if (v && since[name] !== NEXT && (v === NEXT || compareVersions(v, since[name]) > 0))
     updated[name] = v
 }
 writeFileSync(join(root, 'src/meta/updated.json'), `${JSON.stringify(updated, null, 2)}\n`)

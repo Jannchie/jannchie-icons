@@ -114,11 +114,13 @@ export const FRAMES = {
 // 小叉宽 2.5、高 1.625、间距 4.75：相邻两叉的端点隔 2.25，粗字重（线宽 2）下也不会碰在一起，四个叉（集团军）占 3.6–20.4
 // 竖杠和小叉标成细节（线宽封顶 1.25）：粗字重下小叉会被拥挤检测压成一团
 const ECHELON_Y = [2.125, 3.75]
+// 点不在区间中点（2.94）：直径 2 的点墨迹顶要留到 2
+const ECHELON_DOT_Y = 3
 const marks = (kind, n) => Array.from({ length: n }, (_, i) => {
   const step = kind === 'dot' ? 3.5 : kind === 'bar' ? 4 : 4.75
   const x = CX + (i - (n - 1) / 2) * step
   if (kind === 'dot')
-    return dot(x, 3, 2)
+    return dot(x, ECHELON_DOT_Y, 2)
   if (kind === 'bar')
     return { d: `M${x} ${ECHELON_Y[0]}V${ECHELON_Y[1]}`, detail: true }
   return { d: `M${x - 1.25} ${ECHELON_Y[0]}L${x + 1.25} ${ECHELON_Y[1]}M${x + 1.25} ${ECHELON_Y[0]}L${x - 1.25} ${ECHELON_Y[1]}`, detail: true }
