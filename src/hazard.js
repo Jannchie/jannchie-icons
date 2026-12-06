@@ -73,8 +73,8 @@ export const HAZARD = {
       return detail(`M${p(r0, a)}L${p(r1, a)}A${r1} ${r1} 0 0 1 ${p(r1, b)}L${p(r0, b)}A${r0} ${r0} 0 0 0 ${p(r0, a)}Z`)
     }),
   },
-  // 生物危害：生化标志
-  'biohazard': { zh: '当心感染', paths: () => shrink(biohazard(), 0.42, -0.25) },
+  // 生物危害：生化标志。biohazard 本身为了留白收小过一圈（圆心距 6.25 → 6），这里的倍数跟着从 0.42 调到 0.4375，框里的标志大小不变
+  'biohazard': { zh: '当心感染', paths: () => shrink(biohazard(), 0.4375, -0.25) },
   // 激光：左边一个四条直径交叉成的星芒光源，水平那条一直向右伸成光束（同一条路径里交叉，finalize 不会断开）
   'laser': {
     zh: '当心激光',

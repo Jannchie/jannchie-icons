@@ -9,7 +9,8 @@ import { rounded } from './geometry'
 const [LEFT, RIGHT, RISE, STEP] = [5, 19, 4.5, 3]
 // 弧：两端和最下面那道 V 的两翼末端齐平，中间下垂 SAG；第一道弧和最下面那道 V 画成一条闭合路径（「眼」形），
 // 接点是转角而不是两个线头斜着对接——对接的线头在尖角、加粗时会从接点外侧冒出来
-const SAG = 3
+// 下垂 2.5：3 道 V + 3 道弧（军士长）整组高 19，上下墨迹离画布边各 1.75；下垂 3 时最下面那道弧离底边只有 1.25
+const SAG = 2.5
 const chevron = y => `M${LEFT} ${y + RISE}L12 ${y}L${RIGHT} ${y + RISE}`
 const rocker = y => `M${LEFT} ${y}Q12 ${y + SAG * 2} ${RIGHT} ${y}`
 const eye = y => `M${LEFT} ${y + RISE}L12 ${y}L${RIGHT} ${y + RISE}Q12 ${y + RISE + SAG * 2} ${LEFT} ${y + RISE}Z`
