@@ -17,6 +17,10 @@
   "align-center-both": [
     "bold @(12, 12)"
   ],
+  "amplifier": [
+    "bold @(12, 13.8)",
+    "bold @(12, 4.8)"
+  ],
   "arrange-bring-forward": [
     "bold @(12, 12)"
   ],
@@ -646,6 +650,9 @@
   "dpad-up": [
     "bold @(12, 12)"
   ],
+  "effects-pedal": [
+    "bold @(12, 12)"
+  ],
   "element": [
     "bold @(12, 12)",
     "regular @(12, 12)"
@@ -856,6 +863,22 @@
   "guitar": [
     "bold @(13.5, 13.5)",
     "regular @(13.5, 13.5)"
+  ],
+  "guitar-bass": [
+    "bold @(11, 10.7)",
+    "bold @(14.8, 14.6)",
+    "bold @(14.9, 15)",
+    "bold @(3.5, 6.1)",
+    "bold @(4.5, 7.1)",
+    "bold @(5.6, 8.2)",
+    "regular @(11, 10.7)",
+    "regular @(14.9, 15)",
+    "regular @(3.5, 6.1)",
+    "regular @(4.5, 7.1)",
+    "regular @(5.6, 8.2)"
+  ],
+  "guitar-electric": [
+    "bold @(12.8, 13.3)"
   ],
   "gym": [
     "bold @(12, 12)"

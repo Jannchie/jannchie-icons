@@ -323,6 +323,7 @@ dumbbell: gym, fitness, workout, weight, exercise, 哑铃
 dustpan: clean, sweep, housekeeping, 簸箕, ちりとり
 earbuds: earphones, headphones, airpods, audio, music, 耳机, イヤホン
 edit: pencil, write, modify, change, rename, compose, 编辑, 編集
+effects-pedal: stompbox, pedal, effect, overdrive, distortion, guitar, footswitch, 效果器, エフェクター
 egg: food, breakfast, chicken, easter, 鸡蛋, 卵
 egg-fried: fried egg, sunny side up, breakfast, food, 煎蛋, 目玉焼き
 element: periodic table, chemistry, science, 元素
@@ -429,6 +430,10 @@ grip-vertical: drag handle, grab, reorder, move, sortable, dots
 ground: earth, gnd, circuit, electronics, 接地
 group: grouping, collection, objects, layers, combine, 编组
 guitar: music, instrument, acoustic, band, 吉他, ギター
+guitar-bass: bass, electric bass, instrument, band, music, 贝斯, 电贝斯, ベース
+guitar-electric: electric guitar, rock, instrument, band, music, 电吉他, エレキギター
+guitar-pick: plectrum, pick, strum, guitar, music, 拨片, ピック
+guitar-tab: tablature, tab, sheet, score, notation, music, 吉他谱, 六线谱, タブ譜
 hachiware: character, anime, kawaii, cute, cat, ハチワレ, 小八
 hammer: tool, build, construction, repair, diy, 锤子, ハンマー
 hanamaru: 花丸, はなまる, great job, well done, excellent, grade, stamp, spiral, 很棒
@@ -779,6 +784,7 @@ hand-peace: victory, v sign, two, scissors, yeah, 比耶, 剪刀手, 胜利, ピ
 fist: punch, power, strength, solidarity, rock, 拳头, 握拳, 加油, こぶし, グー
 hot-air-balloon: balloon, flight, travel, sky, adventure, 热气球, 飞行, 気球
 cable-car: gondola, ropeway, aerial tram, ski lift, mountain, 缆车, 索道, ロープウェイ
+cable-jack: jack, 6.35mm, quarter inch, instrument cable, plug, guitar, audio, 音频线, 插头, シールド
 bridge: suspension bridge, crossing, river, connect, infrastructure, 桥, 大桥, 悬索桥, 橋
 road: highway, street, route, lane, drive, way, 公路, 道路, 马路
 steering-wheel: drive, driving, car, wheel, control, 方向盘, 驾驶, ハンドル
@@ -933,6 +939,7 @@ zongzi: rice dumpling, dragon boat festival, bamboo leaf, chinese food, 粽子, 
 tanghulu: candied hawthorn, candied fruit, skewer, chinese snack, street food, 糖葫芦, 冰糖葫芦, サンザシ飴
 taiyaki: fish-shaped cake, japanese sweets, red bean, wagashi, 鲷鱼烧, 鯛焼き, たい焼き
 chopsticks: utensils, asian, eating, 筷子, 箸, はし
+chord-diagram: chord, fretboard, fingering, chart, guitar, ukulele, music, 和弦图, 和弦, コードダイアグラム
 daruma: daruma doll, wish, good luck, japan, new year, 达摩, 不倒翁, だるま, 達磨
 wind-chime: furin, summer, breeze, glass bell, japan, 风铃, 風鈴, ふうりん
 maneki-neko: beckoning cat, lucky cat, fortune, shop, japan, 招财猫, 招き猫, まねきねこ
@@ -1595,6 +1602,7 @@ bleach: bleaching, 漂白
 iron: ironing, 熨烫, アイロン
 dry-clean: dry cleaning, 干洗, ドライクリーニング
 tumble-dry: dryer, tumble dryer, 烘干, 乾燥機
+tuning-fork: tuning, pitch, tuner, frequency, resonance, music, 音叉, 音さ
 dry: drying, line dry, 晾干, 干す
 wet-clean: wet cleaning, professional
 `)
@@ -1602,6 +1610,7 @@ const UNIT = table(`
 air-defense: anti-aircraft, 防空
 airborne: paratrooper, parachute, 空降
 amphibious: marines, 两栖
+amplifier: amp, guitar amp, combo, speaker cabinet, music, 音箱, 吉他音箱, アンプ
 anti-tank: 反坦克
 armor: tank, armored, 装甲
 armored-recon: cavalry, reconnaissance, 装甲侦察

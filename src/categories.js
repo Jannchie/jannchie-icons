@@ -379,7 +379,7 @@ export const CATEGORIES = [
     },
     rank: name => Object.keys(NOTATION).indexOf(name.slice(9)),
   },
-  { id: 'instrument', match: oneOf('guitar', 'violin', 'piano', 'drum', 'trumpet', 'saxophone', 'flute', 'clarinet', 'harmonica', 'accordion', 'cello', 'ukulele', 'harp', 'xylophone', 'maracas', 'tambourine', 'gong', 'metronome') },
+  { id: 'instrument', match: oneOf('guitar', 'violin', 'piano', 'drum', 'trumpet', 'saxophone', 'flute', 'clarinet', 'harmonica', 'accordion', 'cello', 'ukulele', 'harp', 'xylophone', 'maracas', 'tambourine', 'gong', 'metronome', 'guitar-electric', 'guitar-bass', 'guitar-pick', 'amplifier', 'effects-pedal', 'cable-jack', 'tuning-fork', 'chord-diagram', 'guitar-tab') },
   { id: 'weapon', match: oneOf('sword', 'swords', 'dagger', 'bow', 'axe', 'spear', 'hammer', 'bomb', 'pistol', 'shuriken', 'katana') },
   { id: 'clothing', match: any(prefixed('shoe'), oneOf('t-shirt', 'dress', 'pants', 'cap', 'hat', 'sock', 'hanger', 'dress-form', 'ribbon-bow', 'tie', 'handbag', 'jacket', 'hoodie', 'coat', 'vest', 'business-suit', 'skirt', 'shorts', 'kimono', 'scarf', 'gloves', 'belt', 'necklace', 'earrings', 'yarn', 'safety-pin')) },
   {
